@@ -1,0 +1,370 @@
+{
+ "schemaVersion": 1,
+ "id": "turno-de-noche",
+ "title": "Turno de noche",
+ "summary": "Faltan tres trajes, el registro dice que nadie ha salido y la radio repite voces de gente que aún no ha muerto.",
+ "settingId": "abismo-abisal",
+ "tags": [
+  "horror",
+  "submarino",
+  "supervivencia"
+ ],
+ "estimatedMinutes": 30,
+ "language": "es",
+ "credits": {
+  "author": "Equipo de Ballentine's Tavern",
+  "license": "CC BY 4.0",
+  "sourceName": "ballentines-stories (historia original)",
+  "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+  "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+  "thanks": "Gracias por jugarla en buena compañía."
+ },
+ "aiBrief": {
+  "premise": "Eres el relevo en una estación al borde de la fosa. Algo golpea la compuerta dos usando tu nombre.",
+  "gmSecrets": "Un organismo luminoso imita voces para que abran las compuertas. La doctora Vega lo alimenta creyendo que puede hablar con su marido ahogado. La luz roja lo aturde. Los tres tripulantes siguen vivos en la cámara seca.",
+  "keyNpcs": [
+   "Doctora Vega: brillante y en duelo",
+   "Ruiz: técnico supersticioso",
+   "La voz: imita a quien más escuchas"
+  ],
+  "tone": "Horror lovecraftiano retrofuturista, claustrofóbico"
+ },
+ "startNodeId": "inicio",
+ "nodes": {
+  "inicio": {
+   "id": "inicio",
+   "title": "Relevo",
+   "text": "El ascensor te deja a cuatro mil metros. La taza del turno anterior aún humea. Por el altavoz, tu propia voz pide que abras la compuerta dos.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Revisar el registro de trajes",
+     "next": "registro"
+    },
+    {
+     "id": "o2",
+     "label": "Buscar a la doctora Vega",
+     "next": "vega"
+    },
+    {
+     "id": "o3",
+     "label": "Acercarte a la compuerta dos",
+     "next": "compuerta"
+    }
+   ]
+  },
+  "registro": {
+   "id": "registro",
+   "title": "Tres ganchos vacíos",
+   "text": "Nadie ha firmado la salida. Pero la cámara seca consume oxígeno como para tres.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Calcular cuánto les queda",
+     "check": {
+      "stat": "ingenio",
+      "dc": 12,
+      "label": "Leer los manómetros",
+      "onSuccess": "oxigeno",
+      "onFail": "ruido"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Preguntar a Ruiz",
+     "next": "ruiz"
+    }
+   ]
+  },
+  "oxigeno": {
+   "id": "oxigeno",
+   "title": "Cuarenta minutos",
+   "text": "Hay alguien encerrado ahí abajo, y la puerta está soldada desde fuera.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Ir a por un soplete",
+     "next": "ruiz",
+     "setFlags": [
+      "prisa"
+     ]
+    }
+   ]
+  },
+  "ruido": {
+   "id": "ruido",
+   "title": "Agujas locas",
+   "text": "Las lecturas saltan al ritmo de los golpes.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Ir a buscar a Ruiz",
+     "next": "ruiz"
+    }
+   ]
+  },
+  "ruiz": {
+   "id": "ruiz",
+   "title": "Ruiz",
+   "text": "Tiene las luces de la sala en rojo y no parpadea. «Con la blanca se asoman. Con esta, se duermen».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Creerle y pedirle la lámpara",
+     "next": "lampara"
+    },
+    {
+     "id": "o2",
+     "label": "Tranquilizarle hasta que cuente todo",
+     "check": {
+      "stat": "empatia",
+      "dc": 13,
+      "label": "Calmar su pánico",
+      "onSuccess": "verdad",
+      "onFail": "ruido2"
+     }
+    }
+   ]
+  },
+  "ruido2": {
+   "id": "ruido2",
+   "title": "El grito",
+   "text": "Ruiz se tapa los oídos y echa a correr por el pasillo.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Coger tú la lámpara",
+     "next": "lampara"
+    }
+   ]
+  },
+  "verdad": {
+   "id": "verdad",
+   "title": "Lo que vio",
+   "text": "«Fue la doctora. Los encerró para que no molestaran sus conversaciones».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Coger la lámpara e ir al laboratorio",
+     "next": "vega",
+     "setFlags": [
+      "sabe",
+      "luz"
+     ],
+     "addItems": [
+      "Lámpara roja"
+     ]
+    }
+   ]
+  },
+  "lampara": {
+   "id": "lampara",
+   "title": "La lámpara",
+   "text": "Pesa y zumba, pero da una luz espesa como vino.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Ir al laboratorio",
+     "next": "vega",
+     "setFlags": [
+      "luz"
+     ],
+     "addItems": [
+      "Lámpara roja"
+     ]
+    },
+    {
+     "id": "o2",
+     "label": "Ir a la cámara seca",
+     "next": "camara",
+     "setFlags": [
+      "luz"
+     ],
+     "addItems": [
+      "Lámpara roja"
+     ]
+    }
+   ]
+  },
+  "vega": {
+   "id": "vega",
+   "title": "El laboratorio",
+   "text": "La doctora habla a un ojo de buey donde flota una claridad. «Es Julián. Ha vuelto».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Hacerle ver que la voz solo repite lo que ella le dio",
+     "check": {
+      "stat": "labia",
+      "dc": 14,
+      "label": "Romper la ilusión",
+      "onSuccess": "aliada",
+      "onFail": "encerrado"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Encender la luz roja contra el cristal",
+     "next": "retrocede",
+     "requireFlag": "luz"
+    },
+    {
+     "id": "o3",
+     "label": "Quitarle el soplete sin que lo note",
+     "check": {
+      "stat": "sigilo",
+      "dc": 12,
+      "label": "Coger la herramienta",
+      "onSuccess": "camara",
+      "onFail": "encerrado"
+     }
+    }
+   ]
+  },
+  "retrocede": {
+   "id": "retrocede",
+   "title": "La claridad se apaga",
+   "text": "La criatura se encoge. Vega llora, pero ve.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Ir juntas a la cámara seca",
+     "next": "camara",
+     "setFlags": [
+      "vega"
+     ]
+    }
+   ]
+  },
+  "aliada": {
+   "id": "aliada",
+   "title": "Despertar",
+   "text": "Vega apaga la radio con manos temblorosas. «Yo soldé la puerta».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Abrirla entre las dos",
+     "next": "camara",
+     "setFlags": [
+      "vega"
+     ]
+    }
+   ]
+  },
+  "compuerta": {
+   "id": "compuerta",
+   "title": "La compuerta dos",
+   "text": "La voz al otro lado es la de tu madre. Sabe tu apodo de niño.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "No abrir y alejarte",
+     "check": {
+      "stat": "temple",
+      "dc": 12,
+      "label": "Resistir la llamada",
+      "onSuccess": "registro",
+      "onFail": "inundado"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Abrir solo una rendija",
+     "next": "inundado"
+    }
+   ]
+  },
+  "camara": {
+   "id": "camara",
+   "title": "La cámara seca",
+   "text": "Tres caras pálidas tras el cristal. El agua empieza a subir por el pasillo.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Abrir con Vega y subir todos al ascensor",
+     "next": "superficie",
+     "requireFlag": "vega"
+    },
+    {
+     "id": "o2",
+     "label": "Cortar la soldadura tú",
+     "check": {
+      "stat": "temple",
+      "dc": 13,
+      "label": "Aguantar el calor",
+      "onSuccess": "ascensor",
+      "onFail": "inundado"
+     }
+    },
+    {
+     "id": "o3",
+     "label": "Sellar el sector y salvarte",
+     "next": "solo"
+    }
+   ]
+  },
+  "ascensor": {
+   "id": "ascensor",
+   "title": "La subida",
+   "text": "El ascensor cruje. Algo se agarra a la base.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Encender la luz roja bajo la plataforma",
+     "next": "superficie",
+     "requireFlag": "luz"
+    },
+    {
+     "id": "o2",
+     "label": "Soltar el lastre",
+     "check": {
+      "stat": "ingenio",
+      "dc": 13,
+      "label": "Desprender el peso justo",
+      "onSuccess": "superficie",
+      "onFail": "inundado"
+     }
+    }
+   ]
+  },
+  "encerrado": {
+   "id": "encerrado",
+   "title": "Bajo llave",
+   "text": "Vega cierra la puerta del laboratorio contigo dentro.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Romper el ojo de la cerradura",
+     "check": {
+      "stat": "ingenio",
+      "dc": 12,
+      "label": "Desmontar el cierre",
+      "onSuccess": "camara",
+      "onFail": "inundado"
+     }
+    }
+   ]
+  },
+  "superficie": {
+   "id": "superficie",
+   "title": "Aire",
+   "text": "El sol duele. Nadie cree lo que contáis, pero la estación se clausura.",
+   "choices": [],
+   "ending": "victory"
+  },
+  "solo": {
+   "id": "solo",
+   "title": "Único superviviente",
+   "text": "Subes con sitio de sobra. En el ascensor, tres voces te preguntan por qué.",
+   "choices": [],
+   "ending": "neutral"
+  },
+  "inundado": {
+   "id": "inundado",
+   "title": "Marea interior",
+   "text": "El agua entra con forma de persona y te abraza. La última bombilla se apaga y la radio empieza a hablar con tu voz.",
+   "choices": [],
+   "ending": "defeat"
+  }
+ }
+}

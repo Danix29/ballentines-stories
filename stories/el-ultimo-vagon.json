@@ -1,0 +1,304 @@
+{
+ "schemaVersion": 1,
+ "id": "el-ultimo-vagon",
+ "title": "El último vagón",
+ "summary": "El tren acorazado se detiene en el cañón porque alguien llama desde dentro del furgón sellado.",
+ "settingId": "frontera-hierro",
+ "tags": [
+  "western",
+  "sobrenatural",
+  "tren"
+ ],
+ "estimatedMinutes": 30,
+ "language": "es",
+ "credits": {
+  "author": "Equipo de Ballentine's Tavern",
+  "license": "CC BY 4.0",
+  "sourceName": "ballentines-stories (historia original)",
+  "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+  "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+  "thanks": "Gracias por jugarla en buena compañía."
+ },
+ "aiBrief": {
+  "premise": "Viajas como escolta en el tren de la Compañía del Ferrocarril. En el furgón va una reliquia que tuerce la suerte, y algo más.",
+  "gmSecrets": "Dentro va encerrada Alma, una niña a la que la reliquia mantiene viva y que la Compañía usa para ganar. El jefe de tren Mortimer lo sabe. Los muertos del cañón solo quieren que se devuelva la reliquia a su tumba.",
+  "keyNpcs": [
+   "Mortimer: jefe de tren metódico y cruel",
+   "La Viuda Cárdenas: forajida con causa",
+   "Alma: niña serena"
+  ],
+  "tone": "Western crepuscular con horror contenido"
+ },
+ "startNodeId": "inicio",
+ "nodes": {
+  "inicio": {
+   "id": "inicio",
+   "title": "Parada en el cañón",
+   "text": "Los frenos chillan. Del furgón sellado llegan tres golpes. El sheriff que viajaba contigo te clava su placa en la mano y salta al vacío.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Pegar la oreja al furgón",
+     "next": "puerta"
+    },
+    {
+     "id": "o2",
+     "label": "Buscar a Mortimer en la locomotora",
+     "next": "mortimer"
+    },
+    {
+     "id": "o3",
+     "label": "Salir a ver quién bloquea la vía",
+     "next": "via"
+    }
+   ]
+  },
+  "puerta": {
+   "id": "puerta",
+   "title": "Una voz pequeña",
+   "text": "«¿Ya es mañana?», pregunta alguien al otro lado. La cerradura lleva el sello de la Compañía.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Forzar el sello",
+     "check": {
+      "stat": "temple",
+      "dc": 13,
+      "label": "Aguantar la descarga",
+      "onSuccess": "alma",
+      "onFail": "quemadura"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Abrirlo con ganzúa",
+     "check": {
+      "stat": "sigilo",
+      "dc": 12,
+      "label": "No despertar la alarma",
+      "onSuccess": "alma",
+      "onFail": "guardias"
+     }
+    },
+    {
+     "id": "o3",
+     "label": "Ir a exigir la llave",
+     "next": "mortimer"
+    }
+   ]
+  },
+  "mortimer": {
+   "id": "mortimer",
+   "title": "El jefe de tren",
+   "text": "Mortimer juega solitarios y siempre le salen. «La carga no es asunto suyo, ayudante».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Apretarle con la placa",
+     "check": {
+      "stat": "labia",
+      "dc": 13,
+      "label": "Hacer valer la ley",
+      "onSuccess": "llave",
+      "onFail": "guardias"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Cambiar una carta de su baraja",
+     "check": {
+      "stat": "sigilo",
+      "dc": 14,
+      "label": "Hacer que pierda",
+      "onSuccess": "llave",
+      "onFail": "guardias",
+      "onCritSuccess": "llave"
+     }
+    }
+   ]
+  },
+  "llave": {
+   "id": "llave",
+   "title": "La suerte cambia",
+   "text": "Por primera vez no le sale la partida. Sudando, desliza la llave sobre la mesa.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Abrir el furgón",
+     "next": "alma",
+     "addItems": [
+      "Llave del furgón"
+     ]
+    }
+   ]
+  },
+  "via": {
+   "id": "via",
+   "title": "La Viuda",
+   "text": "Una mujer de luto apunta desde las rocas. «Ahí llevan a mi niña».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Escuchar su historia",
+     "check": {
+      "stat": "empatia",
+      "dc": 12,
+      "label": "Creerla",
+      "onSuccess": "alianza",
+      "onFail": "tiroteo"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Disparar primero",
+     "check": {
+      "stat": "temple",
+      "dc": 13,
+      "label": "Acertar de noche",
+      "onSuccess": "herida",
+      "onFail": "tiroteo"
+     }
+    }
+   ]
+  },
+  "alianza": {
+   "id": "alianza",
+   "title": "Dos contra un tren",
+   "text": "«La reliquia sale de la tumba de los Cárdenas. Los del cañón no nos dejarán pasar sin ella».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Entrar juntos al furgón",
+     "next": "alma",
+     "setFlags": [
+      "viuda"
+     ]
+    }
+   ]
+  },
+  "herida": {
+   "id": "herida",
+   "title": "La Viuda cae",
+   "text": "La has herido en el brazo. Te mira sin odio: «Vaya a mirar lo que defiende».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Ir al furgón",
+     "next": "alma"
+    }
+   ]
+  },
+  "tiroteo": {
+   "id": "tiroteo",
+   "title": "Plomo en la noche",
+   "text": "Saltan chispas en el blindaje y los guardias suman sus rifles.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Arrastrarte bajo los vagones hasta el furgón",
+     "check": {
+      "stat": "sigilo",
+      "dc": 12,
+      "label": "Llegar sin que te vean",
+      "onSuccess": "alma",
+      "onFail": "caido"
+     }
+    }
+   ]
+  },
+  "guardias": {
+   "id": "guardias",
+   "title": "La alarma",
+   "text": "Dos fusileros te cortan el paso.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Abrirte camino",
+     "check": {
+      "stat": "temple",
+      "dc": 12,
+      "label": "Resistir la culata",
+      "onSuccess": "alma",
+      "onFail": "caido"
+     }
+    }
+   ]
+  },
+  "quemadura": {
+   "id": "quemadura",
+   "title": "El sello muerde",
+   "text": "Se te queda la marca en la palma, pero la puerta cede.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Entrar",
+     "next": "alma",
+     "setFlags": [
+      "marcado"
+     ]
+    }
+   ]
+  },
+  "alma": {
+   "id": "alma",
+   "title": "La niña y la reliquia",
+   "text": "Sobre un cojín, un reloj de arena sin arena. Alma lo abraza. «Mientras lo tenga, a ellos les va bien».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Llevarla con su madre y enterrar la reliquia",
+     "next": "tumba",
+     "requireFlag": "viuda"
+    },
+    {
+     "id": "o2",
+     "label": "Devolver la reliquia tú",
+     "check": {
+      "stat": "temple",
+      "dc": 13,
+      "label": "Cruzar entre los muertos",
+      "onSuccess": "tumba",
+      "onFail": "caido"
+     }
+    },
+    {
+     "id": "o3",
+     "label": "Quedarte la suerte para ti",
+     "next": "libre"
+    },
+    {
+     "id": "o4",
+     "label": "Desenganchar el furgón y dejar que ruede cuesta abajo",
+     "check": {
+      "stat": "ingenio",
+      "dc": 12,
+      "label": "Soltar el enganche",
+      "onSuccess": "libre",
+      "onFail": "caido"
+     }
+    }
+   ]
+  },
+  "tumba": {
+   "id": "tumba",
+   "title": "La tierra recibe lo suyo",
+   "text": "El reloj vuelve a su caja y los muertos se quitan el sombrero. Alma, por fin, tiene sueño.",
+   "choices": [],
+   "ending": "victory"
+  },
+  "libre": {
+   "id": "libre",
+   "title": "La suerte sigue suelta",
+   "text": "La reliquia no regresa a su tumba. Sigue en el mundo, repartiendo buena fortuna a quien no debería, y algunas noches oyes tres golpes en tu puerta.",
+   "choices": [],
+   "ending": "neutral"
+  },
+  "caido": {
+   "id": "caido",
+   "title": "Polvo y raíl",
+   "text": "El cañón cobra su peaje. El tren, los muertos y la niña siguen su camino sin ti.",
+   "choices": [],
+   "ending": "defeat"
+  }
+ }
+}

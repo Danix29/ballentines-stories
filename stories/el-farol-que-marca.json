@@ -1,0 +1,319 @@
+{
+ "schemaVersion": 1,
+ "id": "el-farol-que-marca",
+ "title": "El farol que marca",
+ "summary": "Un farol carmesí se enciende en la puerta de quien morirá antes del alba. Esta noche arde en la tuya.",
+ "settingId": "imperio-ceniza",
+ "tags": [
+  "oriente",
+  "honor",
+  "conspiración"
+ ],
+ "estimatedMinutes": 30,
+ "language": "es",
+ "credits": {
+  "author": "Equipo de Ballentine's Tavern",
+  "license": "CC BY 4.0",
+  "sourceName": "ballentines-stories (historia original)",
+  "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+  "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+  "thanks": "Gracias por jugarla en buena compañía."
+ },
+ "aiBrief": {
+  "premise": "En la capital de ceniza, los faroles carmesí anuncian muertes. Tienes hasta el alba para saber quién los enciende.",
+  "gmSecrets": "No hay magia en los faroles: la Corte marca así a quienes leyeron los archivos quemados. Sobrevivió una copia en el templo del Monje sin Nombre. La maestra Arashi obedece las órdenes, pero duda.",
+  "keyNpcs": [
+   "Monje sin Nombre: habla poco y observa",
+   "Maestra Arashi: espadachina atada a un juramento",
+   "Chambelán Ko: cortés, implacable"
+  ],
+  "tone": "Fantasía oriental oscura, contenida y tensa"
+ },
+ "startNodeId": "inicio",
+ "nodes": {
+  "inicio": {
+   "id": "inicio",
+   "title": "La marca",
+   "text": "La ceniza cae sin ruido. Al abrir tu puerta, el farol ya está encendido. Los vecinos bajan las persianas sin mirarte.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Descolgar el farol y examinarlo",
+     "next": "farol"
+    },
+    {
+     "id": "o2",
+     "label": "Pedir refugio en el templo",
+     "next": "templo"
+    },
+    {
+     "id": "o3",
+     "label": "Esperar al verdugo con la espada en la mano",
+     "next": "duelo"
+    }
+   ]
+  },
+  "farol": {
+   "id": "farol",
+   "title": "Papel rojo",
+   "text": "El papel es de la imprenta de la Corte. Dentro, una mecha medida para consumirse justo al alba.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Rastrear la imprenta",
+     "check": {
+      "stat": "ingenio",
+      "dc": 12,
+      "label": "Leer el sello del fabricante",
+      "onSuccess": "imprenta",
+      "onFail": "ronda"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Llevar el farol al templo",
+     "next": "templo",
+     "addItems": [
+      "Farol carmesí"
+     ]
+    }
+   ]
+  },
+  "imprenta": {
+   "id": "imprenta",
+   "title": "La imprenta",
+   "text": "Cientos de faroles sin encender, cada uno con un nombre. En la lista, todos fueron escribas de los archivos.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Arrancar la hoja con los nombres",
+     "next": "templo",
+     "setFlags": [
+      "lista"
+     ],
+     "addItems": [
+      "Lista de marcados"
+     ]
+    }
+   ]
+  },
+  "ronda": {
+   "id": "ronda",
+   "title": "La guardia de medianoche",
+   "text": "Lanzas y linternas cierran la calle.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Saltar por los tejados",
+     "check": {
+      "stat": "sigilo",
+      "dc": 13,
+      "label": "Cruzar sin ruido",
+      "onSuccess": "templo",
+      "onFail": "caido"
+     }
+    }
+   ]
+  },
+  "templo": {
+   "id": "templo",
+   "title": "El templo",
+   "text": "El monje barre ceniza que vuelve a caer. «Leíste algo. O alguien cree que lo leíste».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Ganarte su confianza",
+     "check": {
+      "stat": "empatia",
+      "dc": 13,
+      "label": "Demostrar que no vienes a venderle",
+      "onSuccess": "copia",
+      "onFail": "rechazo"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Buscar tú mismo bajo el altar",
+     "check": {
+      "stat": "sigilo",
+      "dc": 12,
+      "label": "Levantar la losa en silencio",
+      "onSuccess": "copia",
+      "onFail": "rechazo"
+     }
+    }
+   ]
+  },
+  "copia": {
+   "id": "copia",
+   "title": "La copia",
+   "text": "Bajo la losa, el registro entero: el emperador no murió, fue encerrado, y la Corte firma en su nombre.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Llevarlo a la maestra Arashi",
+     "next": "duelo",
+     "setFlags": [
+      "registro"
+     ],
+     "addItems": [
+      "Registro imperial"
+     ]
+    },
+    {
+     "id": "o2",
+     "label": "Llevarlo a la plaza antes del alba",
+     "next": "plaza",
+     "setFlags": [
+      "registro"
+     ]
+    }
+   ]
+  },
+  "rechazo": {
+   "id": "rechazo",
+   "title": "El silencio del monje",
+   "text": "«No», dice, y te señala la puerta. La ceniza ya cubre el umbral.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Volver a casa a esperar",
+     "next": "duelo"
+    }
+   ]
+  },
+  "duelo": {
+   "id": "duelo",
+   "title": "La maestra",
+   "text": "Arashi aparece sin pisar la ceniza. «No tengo nada contra ti», dice, desenvainando.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Mostrarle quién firma sus órdenes",
+     "next": "aliada",
+     "requireFlag": "registro"
+    },
+    {
+     "id": "o2",
+     "label": "Enseñarle la lista y apelar a su honor",
+     "check": {
+      "stat": "labia",
+      "dc": 14,
+      "label": "Que dude",
+      "onSuccess": "aliada",
+      "onFail": "combate"
+     },
+     "requireFlag": "lista"
+    },
+    {
+     "id": "o3",
+     "label": "Cruzar aceros",
+     "check": {
+      "stat": "temple",
+      "dc": 14,
+      "label": "Aguantar el primer corte",
+      "onSuccess": "huida",
+      "onFail": "caido",
+      "onCritSuccess": "huida"
+     }
+    }
+   ]
+  },
+  "combate": {
+   "id": "combate",
+   "title": "Sin palabras",
+   "text": "No quiere oír nada más. La hoja baja.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Defenderte",
+     "check": {
+      "stat": "temple",
+      "dc": 13,
+      "label": "Parar el golpe",
+      "onSuccess": "huida",
+      "onFail": "caido"
+     }
+    }
+   ]
+  },
+  "aliada": {
+   "id": "aliada",
+   "title": "Un juramento roto",
+   "text": "Arashi envaina y rompe en dos su placa. «Entonces he servido a un fantasma».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Ir juntos a la plaza",
+     "next": "plaza",
+     "setFlags": [
+      "arashi"
+     ]
+    }
+   ]
+  },
+  "huida": {
+   "id": "huida",
+   "title": "Herido pero libre",
+   "text": "Escapas con un corte en el costado y el cielo empezando a clarear.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Buscar la plaza",
+     "next": "plaza"
+    }
+   ]
+  },
+  "plaza": {
+   "id": "plaza",
+   "title": "La plaza del alba",
+   "text": "El Chambelán Ko lee los edictos del día ante la multitud.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Leer el registro en voz alta con Arashi a tu lado",
+     "next": "verdad",
+     "requireFlag": "arashi"
+    },
+    {
+     "id": "o2",
+     "label": "Leerlo tú solo",
+     "check": {
+      "stat": "labia",
+      "dc": 13,
+      "label": "Que la plaza te escuche",
+      "onSuccess": "verdad",
+      "onFail": "caido"
+     },
+     "requireFlag": "registro"
+    },
+    {
+     "id": "o3",
+     "label": "Desaparecer entre la gente y salir de la ciudad",
+     "next": "exilio"
+    }
+   ]
+  },
+  "verdad": {
+   "id": "verdad",
+   "title": "Los faroles se apagan",
+   "text": "Uno a uno, la gente apaga los faroles de sus puertas. La Corte descubre que nadie baja ya las persianas.",
+   "choices": [],
+   "ending": "victory"
+  },
+  "exilio": {
+   "id": "exilio",
+   "title": "Camino de ceniza",
+   "text": "Cruzas la muralla con la vida y poco más. Detrás, otro farol se enciende en tu antigua calle.",
+   "choices": [],
+   "ending": "neutral"
+  },
+  "caido": {
+   "id": "caido",
+   "title": "Antes del alba",
+   "text": "Nadie levanta la vista. Sea en la plaza, en una celda o bajo la hoja de alguien que cumple órdenes, tu farol se consume exactamente a su hora.",
+   "choices": [],
+   "ending": "defeat"
+  }
+ }
+}

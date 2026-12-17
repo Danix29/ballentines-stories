@@ -1,0 +1,400 @@
+{
+ "schemaVersion": 1,
+ "entries": [
+  {
+   "id": "el-corazon-de-ceniza",
+   "title": "El corazón de ceniza",
+   "summary": "El rey de Orvandel no puede morir. Alguien te paga para averiguar qué recuerdo lo mantiene en pie.",
+   "settingId": "fantasia-oscura",
+   "estimatedMinutes": 30,
+   "tags": [
+    "fantasía oscura",
+    "corte",
+    "sacrificio"
+   ],
+   "credits": {
+    "author": "Equipo de Ballentine's Tavern",
+    "license": "CC BY 4.0",
+    "sourceName": "ballentines-stories (historia original)",
+    "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+    "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+    "thanks": "Gracias por jugarla en buena compañía."
+   },
+   "cartridgeUrl": "https://raw.githubusercontent.com/Danix29/ballentines-stories/main/stories/el-corazon-de-ceniza.json"
+  },
+  {
+   "id": "el-farol-que-marca",
+   "title": "El farol que marca",
+   "summary": "Un farol carmesí se enciende en la puerta de quien morirá antes del alba. Esta noche arde en la tuya.",
+   "settingId": "imperio-ceniza",
+   "estimatedMinutes": 30,
+   "tags": [
+    "oriente",
+    "honor",
+    "conspiración"
+   ],
+   "credits": {
+    "author": "Equipo de Ballentine's Tavern",
+    "license": "CC BY 4.0",
+    "sourceName": "ballentines-stories (historia original)",
+    "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+    "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+    "thanks": "Gracias por jugarla en buena compañía."
+   },
+   "cartridgeUrl": "https://raw.githubusercontent.com/Danix29/ballentines-stories/main/stories/el-farol-que-marca.json"
+  },
+  {
+   "id": "el-inquilino-del-numero-trece",
+   "title": "El inquilino del número trece",
+   "summary": "Un caballero paga por adelantado, no sale de día y todos los jueves llega una carta suya fechada la semana siguiente.",
+   "settingId": "misterio-victoriano",
+   "estimatedMinutes": 30,
+   "tags": [
+    "investigación",
+    "londres",
+    "engaño"
+   ],
+   "credits": {
+    "author": "Equipo de Ballentine's Tavern",
+    "license": "CC BY 4.0",
+    "sourceName": "ballentines-stories (historia original)",
+    "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+    "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+    "thanks": "Gracias por jugarla en buena compañía."
+   },
+   "cartridgeUrl": "https://raw.githubusercontent.com/Danix29/ballentines-stories/main/stories/el-inquilino-del-numero-trece.json"
+  },
+  {
+   "id": "el-reflejo-prestado",
+   "title": "El reflejo prestado",
+   "summary": "Tu reflejo saluda con un segundo de retraso y te entrega una entrada para la feria. Si no vas, irá él.",
+   "settingId": "feria-espejos",
+   "estimatedMinutes": 30,
+   "tags": [
+    "terror",
+    "feria",
+    "identidad"
+   ],
+   "credits": {
+    "author": "Equipo de Ballentine's Tavern",
+    "license": "CC BY 4.0",
+    "sourceName": "ballentines-stories (historia original)",
+    "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+    "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+    "thanks": "Gracias por jugarla en buena compañía."
+   },
+   "cartridgeUrl": "https://raw.githubusercontent.com/Danix29/ballentines-stories/main/stories/el-reflejo-prestado.json"
+  },
+  {
+   "id": "el-ultimo-vagon",
+   "title": "El último vagón",
+   "summary": "El tren acorazado se detiene en el cañón porque alguien llama desde dentro del furgón sellado.",
+   "settingId": "frontera-hierro",
+   "estimatedMinutes": 30,
+   "tags": [
+    "western",
+    "sobrenatural",
+    "tren"
+   ],
+   "credits": {
+    "author": "Equipo de Ballentine's Tavern",
+    "license": "CC BY 4.0",
+    "sourceName": "ballentines-stories (historia original)",
+    "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+    "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+    "thanks": "Gracias por jugarla en buena compañía."
+   },
+   "cartridgeUrl": "https://raw.githubusercontent.com/Danix29/ballentines-stories/main/stories/el-ultimo-vagon.json"
+  },
+  {
+   "id": "la-barrica-numero-siete",
+   "title": "La barrica número siete",
+   "summary": "La barrica que sellará la tregua entre tres casas suena a hueco, y alguien jura haberla oído respirar.",
+   "settingId": "taberna-medieval",
+   "estimatedMinutes": 30,
+   "tags": [
+    "taberna",
+    "intriga",
+    "humor negro"
+   ],
+   "credits": {
+    "author": "Equipo de Ballentine's Tavern",
+    "license": "CC BY 4.0",
+    "sourceName": "ballentines-stories (historia original)",
+    "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+    "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+    "thanks": "Gracias por jugarla en buena compañía."
+   },
+   "cartridgeUrl": "https://raw.githubusercontent.com/Danix29/ballentines-stories/main/stories/la-barrica-numero-siete.json"
+  },
+  {
+   "id": "la-capsula-nueve",
+   "title": "La cápsula nueve",
+   "summary": "La nave registra nueve corazones a bordo. La tripulación es de ocho.",
+   "settingId": "sci-fi",
+   "estimatedMinutes": 30,
+   "tags": [
+    "espacio",
+    "misterio",
+    "tripulación"
+   ],
+   "credits": {
+    "author": "Equipo de Ballentine's Tavern",
+    "license": "CC BY 4.0",
+    "sourceName": "ballentines-stories (historia original)",
+    "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+    "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+    "thanks": "Gracias por jugarla en buena compañía."
+   },
+   "cartridgeUrl": "https://raw.githubusercontent.com/Danix29/ballentines-stories/main/stories/la-capsula-nueve.json"
+  },
+  {
+   "id": "la-carta-del-faro",
+   "title": "La carta del faro ciego",
+   "summary": "El faro que guiaba el archipiélago se ha apagado y los barcos hundidos vuelven a puerto. Alguien vende las rutas a los muertos.",
+   "settingId": "archipielago-bruma",
+   "estimatedMinutes": 30,
+   "tags": [
+    "mar",
+    "piratas",
+    "fantasmas"
+   ],
+   "credits": {
+    "author": "Equipo de Ballentine's Tavern",
+    "license": "CC BY 4.0",
+    "sourceName": "ballentines-stories (historia original)",
+    "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+    "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+    "thanks": "Gracias por jugarla en buena compañía."
+   },
+   "cartridgeUrl": "https://raw.githubusercontent.com/Danix29/ballentines-stories/main/stories/la-carta-del-faro.json"
+  },
+  {
+   "id": "la-estrella-que-falta",
+   "title": "La estrella que falta",
+   "summary": "Una constelación ha cambiado de sitio y la caravana marcha en círculos. Algo bajo las ruinas está reescribiendo el cielo.",
+   "settingId": "dunas-obsidiana",
+   "estimatedMinutes": 30,
+   "tags": [
+    "desierto",
+    "astronomía",
+    "ruinas"
+   ],
+   "credits": {
+    "author": "Equipo de Ballentine's Tavern",
+    "license": "CC BY 4.0",
+    "sourceName": "ballentines-stories (historia original)",
+    "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+    "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+    "thanks": "Gracias por jugarla en buena compañía."
+   },
+   "cartridgeUrl": "https://raw.githubusercontent.com/Danix29/ballentines-stories/main/stories/la-estrella-que-falta.json"
+  },
+  {
+   "id": "la-ultima-semilla",
+   "title": "La última semilla",
+   "summary": "El pozo del Refugio se ha vuelto salado. Queda un saco de semillas y alguien dentro está vendiendo vuestra posición.",
+   "settingId": "apocaliptico",
+   "estimatedMinutes": 30,
+   "tags": [
+    "supervivencia",
+    "yermo",
+    "decisión"
+   ],
+   "credits": {
+    "author": "Equipo de Ballentine's Tavern",
+    "license": "CC BY 4.0",
+    "sourceName": "ballentines-stories (historia original)",
+    "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+    "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+    "thanks": "Gracias por jugarla en buena compañía."
+   },
+   "cartridgeUrl": "https://raw.githubusercontent.com/Danix29/ballentines-stories/main/stories/la-ultima-semilla.json"
+  },
+  {
+   "id": "recuerdos-de-segunda-mano",
+   "title": "Recuerdos de segunda mano",
+   "summary": "Un corredor ofrece memorias usadas. Una de ellas es tuya, y no la vendiste.",
+   "settingId": "cyberpunk",
+   "estimatedMinutes": 30,
+   "tags": [
+    "neón",
+    "memoria",
+    "atraco"
+   ],
+   "credits": {
+    "author": "Equipo de Ballentine's Tavern",
+    "license": "CC BY 4.0",
+    "sourceName": "ballentines-stories (historia original)",
+    "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+    "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+    "thanks": "Gracias por jugarla en buena compañía."
+   },
+   "cartridgeUrl": "https://raw.githubusercontent.com/Danix29/ballentines-stories/main/stories/recuerdos-de-segunda-mano.json"
+  },
+  {
+   "id": "turno-de-noche",
+   "title": "Turno de noche",
+   "summary": "Faltan tres trajes, el registro dice que nadie ha salido y la radio repite voces de gente que aún no ha muerto.",
+   "settingId": "abismo-abisal",
+   "estimatedMinutes": 30,
+   "tags": [
+    "horror",
+    "submarino",
+    "supervivencia"
+   ],
+   "credits": {
+    "author": "Equipo de Ballentine's Tavern",
+    "license": "CC BY 4.0",
+    "sourceName": "ballentines-stories (historia original)",
+    "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+    "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+    "thanks": "Gracias por jugarla en buena compañía."
+   },
+   "cartridgeUrl": "https://raw.githubusercontent.com/Danix29/ballentines-stories/main/stories/turno-de-noche.json"
+  }
+ ],
+ "packs": [
+  {
+   "id": "travesias-y-fronteras",
+   "title": "Travesías y Fronteras",
+   "description": "Mares con niebla, desiertos, vías de hierro y la fosa más honda.",
+   "storyIds": [
+    "la-carta-del-faro",
+    "la-estrella-que-falta",
+    "el-ultimo-vagon",
+    "turno-de-noche"
+   ]
+  },
+  {
+   "id": "sombras-y-misterio",
+   "title": "Sombras y Misterio",
+   "description": "Cortes marchitas, tabernas, nieblas de Londres y ferias de espejos.",
+   "storyIds": [
+    "el-corazon-de-ceniza",
+    "la-barrica-numero-siete",
+    "el-inquilino-del-numero-trece",
+    "el-reflejo-prestado"
+   ]
+  },
+  {
+   "id": "mundos-lejanos",
+   "title": "Mundos Lejanos",
+   "description": "Neón, naves generacionales, el yermo y un imperio de ceniza.",
+   "storyIds": [
+    "recuerdos-de-segunda-mano",
+    "la-capsula-nueve",
+    "la-ultima-semilla",
+    "el-farol-que-marca"
+   ]
+  },
+  {
+   "id": "historias-fantasia-oscura",
+   "title": "Fantasía oscura",
+   "description": "1 historia de fantasía oscura.",
+   "settingId": "fantasia-oscura",
+   "storyIds": [
+    "el-corazon-de-ceniza"
+   ]
+  },
+  {
+   "id": "historias-imperio-ceniza",
+   "title": "Fantasía oriental oscura",
+   "description": "1 historia de fantasía oriental oscura.",
+   "settingId": "imperio-ceniza",
+   "storyIds": [
+    "el-farol-que-marca"
+   ]
+  },
+  {
+   "id": "historias-misterio-victoriano",
+   "title": "Misterio victoriano",
+   "description": "1 historia de misterio victoriano.",
+   "settingId": "misterio-victoriano",
+   "storyIds": [
+    "el-inquilino-del-numero-trece"
+   ]
+  },
+  {
+   "id": "historias-feria-espejos",
+   "title": "Feria maldita",
+   "description": "1 historia de feria maldita.",
+   "settingId": "feria-espejos",
+   "storyIds": [
+    "el-reflejo-prestado"
+   ]
+  },
+  {
+   "id": "historias-frontera-hierro",
+   "title": "Western sobrenatural",
+   "description": "1 historia de western sobrenatural.",
+   "settingId": "frontera-hierro",
+   "storyIds": [
+    "el-ultimo-vagon"
+   ]
+  },
+  {
+   "id": "historias-taberna-medieval",
+   "title": "Taberna e intriga medieval",
+   "description": "1 historia de taberna e intriga medieval.",
+   "settingId": "taberna-medieval",
+   "storyIds": [
+    "la-barrica-numero-siete"
+   ]
+  },
+  {
+   "id": "historias-sci-fi",
+   "title": "Ciencia ficción",
+   "description": "1 historia de ciencia ficción.",
+   "settingId": "sci-fi",
+   "storyIds": [
+    "la-capsula-nueve"
+   ]
+  },
+  {
+   "id": "historias-archipielago-bruma",
+   "title": "Mares de bruma",
+   "description": "1 historia de mares de bruma.",
+   "settingId": "archipielago-bruma",
+   "storyIds": [
+    "la-carta-del-faro"
+   ]
+  },
+  {
+   "id": "historias-dunas-obsidiana",
+   "title": "Desierto arcano",
+   "description": "1 historia de desierto arcano.",
+   "settingId": "dunas-obsidiana",
+   "storyIds": [
+    "la-estrella-que-falta"
+   ]
+  },
+  {
+   "id": "historias-apocaliptico",
+   "title": "Apocalíptico",
+   "description": "1 historia de apocalíptico.",
+   "settingId": "apocaliptico",
+   "storyIds": [
+    "la-ultima-semilla"
+   ]
+  },
+  {
+   "id": "historias-cyberpunk",
+   "title": "Cyberpunk",
+   "description": "1 historia de cyberpunk.",
+   "settingId": "cyberpunk",
+   "storyIds": [
+    "recuerdos-de-segunda-mano"
+   ]
+  },
+  {
+   "id": "historias-abismo-abisal",
+   "title": "Horror submarino",
+   "description": "1 historia de horror submarino.",
+   "settingId": "abismo-abisal",
+   "storyIds": [
+    "turno-de-noche"
+   ]
+  }
+ ]
+}

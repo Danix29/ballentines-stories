@@ -1,0 +1,291 @@
+{
+ "schemaVersion": 1,
+ "id": "el-corazon-de-ceniza",
+ "title": "El corazón de ceniza",
+ "summary": "El rey de Orvandel no puede morir. Alguien te paga para averiguar qué recuerdo lo mantiene en pie.",
+ "settingId": "fantasia-oscura",
+ "tags": [
+  "fantasía oscura",
+  "corte",
+  "sacrificio"
+ ],
+ "estimatedMinutes": 30,
+ "language": "es",
+ "credits": {
+  "author": "Equipo de Ballentine's Tavern",
+  "license": "CC BY 4.0",
+  "sourceName": "ballentines-stories (historia original)",
+  "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+  "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+  "thanks": "Gracias por jugarla en buena compañía."
+ },
+ "aiBrief": {
+  "premise": "El rey Aldric lleva un año agonizando sin morir. La magia de Orvandel cobra en recuerdos, y alguien está pagando su vida con recuerdos ajenos.",
+  "gmSecrets": "La reina madre Isaura alimenta el hechizo con la memoria de los criados. El recuerdo ancla es la muerte del príncipe Teo, que el rey olvidó: si lo recupera, podrá morir en paz. La Hermandad de Ceniza quiere quemar el palacio con todos dentro.",
+  "keyNpcs": [
+   "Isaura: serena y terrible",
+   "Brun: copero que ya no recuerda a su hija",
+   "Sela: hermana de la Ceniza, impaciente"
+  ],
+  "tone": "Gótico, crudo y melancólico"
+ },
+ "startNodeId": "inicio",
+ "nodes": {
+  "inicio": {
+   "id": "inicio",
+   "title": "La audiencia",
+   "text": "Un chambelán sin nombre propio te conduce entre tapices raídos. En el lecho, el rey respira como un fuelle roto. «Un año así», susurra la Hermandad a tu oído. «Averigua qué lo sostiene».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Interrogar al copero que atiende al rey",
+     "next": "copero"
+    },
+    {
+     "id": "o2",
+     "label": "Colarte en los archivos de la corte",
+     "next": "archivos"
+    },
+    {
+     "id": "o3",
+     "label": "Pedir audiencia a la reina madre",
+     "next": "reina"
+    }
+   ]
+  },
+  "copero": {
+   "id": "copero",
+   "title": "El copero",
+   "text": "Brun sirve vino y se detiene a media copa. «Tenía una hija», dice. «Creo. ¿Se puede creer que se tiene una hija?».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Ayudarle a buscar el nombre que ha perdido",
+     "check": {
+      "stat": "empatia",
+      "dc": 12,
+      "label": "Sostener su memoria",
+      "onSuccess": "memoria",
+      "onFail": "silencio"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Seguirle cuando baje a las cocinas",
+     "next": "cripta",
+     "setFlags": [
+      "visto"
+     ]
+    }
+   ]
+  },
+  "memoria": {
+   "id": "memoria",
+   "title": "Un nombre",
+   "text": "«Lía», dice de pronto, y llora. «Cada noche la señora nos pide que pensemos en algo querido junto a la puerta de la cripta».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Bajar a la cripta",
+     "next": "cripta",
+     "setFlags": [
+      "sabe"
+     ]
+    }
+   ]
+  },
+  "silencio": {
+   "id": "silencio",
+   "title": "Ojos vacíos",
+   "text": "Brun sonríe con cortesía y pregunta quién eres. Ha olvidado también esta conversación.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Ir a los archivos",
+     "next": "archivos"
+    }
+   ]
+  },
+  "archivos": {
+   "id": "archivos",
+   "title": "Los archivos",
+   "text": "Legajos atados con cintas negras. Falta un año entero, arrancado con cuidado, menos una página pegada a la cubierta.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Despegar la página sin romperla",
+     "check": {
+      "stat": "ingenio",
+      "dc": 13,
+      "label": "Leer lo que quisieron borrar",
+      "onSuccess": "pagina",
+      "onFail": "guardia"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Probar suerte en la cripta",
+     "next": "cripta"
+    }
+   ]
+  },
+  "pagina": {
+   "id": "pagina",
+   "title": "El príncipe",
+   "text": "Una línea basta: «Murió el príncipe Teo, y el rey ordenó que nadie volviera a decirlo». Al margen, una nana copiada a mano.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Guardar la página y bajar",
+     "next": "cripta",
+     "setFlags": [
+      "sabe"
+     ],
+     "addItems": [
+      "Página arrancada"
+     ]
+    }
+   ]
+  },
+  "guardia": {
+   "id": "guardia",
+   "title": "La ronda",
+   "text": "Dos alabardas cruzan la puerta. El capitán te ofrece olvidar este incidente, y suena a amenaza literal.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Escabullirte por la galería",
+     "check": {
+      "stat": "sigilo",
+      "dc": 12,
+      "label": "Perder a la guardia",
+      "onSuccess": "cripta",
+      "onFail": "preso"
+     }
+    }
+   ]
+  },
+  "reina": {
+   "id": "reina",
+   "title": "La reina madre",
+   "text": "Isaura borda sin mirar la aguja. «Mi hijo vive porque yo lo quiero vivo. ¿Vas a decirme que eso es un crimen?».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Convencerla de que te enseñe el hechizo",
+     "check": {
+      "stat": "labia",
+      "dc": 14,
+      "label": "Halagar su devoción",
+      "onSuccess": "cripta",
+      "onFail": "preso",
+      "onCritSuccess": "cripta"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Disculparte y bajar por tu cuenta",
+     "next": "cripta"
+    }
+   ]
+  },
+  "cripta": {
+   "id": "cripta",
+   "title": "La cripta de las memorias",
+   "text": "Cientos de ampollas laten en los nichos. En el centro, una más grande, negra de hollín. Sela te ha seguido con un candil de aceite: «Quemémoslo todo».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Llevar al rey la memoria de su hijo",
+     "next": "lecho",
+     "requireFlag": "sabe"
+    },
+    {
+     "id": "o2",
+     "label": "Romper las ampollas una a una",
+     "check": {
+      "stat": "temple",
+      "dc": 13,
+      "label": "Soportar los recuerdos ajenos",
+      "onSuccess": "liberados",
+      "onFail": "incendio"
+     }
+    },
+    {
+     "id": "o3",
+     "label": "Dejar que Sela prenda el aceite",
+     "next": "incendio"
+    }
+   ]
+  },
+  "lecho": {
+   "id": "lecho",
+   "title": "Lo que olvidó",
+   "text": "Te inclinas junto al rey. Sus ojos buscan algo que no sabe nombrar.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Cantarle la nana del margen",
+     "next": "paz",
+     "requireFlag": "sabe"
+    },
+    {
+     "id": "o2",
+     "label": "Decirle sin adornos que su hijo murió",
+     "check": {
+      "stat": "temple",
+      "dc": 12,
+      "label": "Decir la verdad",
+      "onSuccess": "paz",
+      "onFail": "colera"
+     }
+    }
+   ]
+  },
+  "liberados": {
+   "id": "liberados",
+   "title": "Devueltos",
+   "text": "Las memorias regresan como pájaros. Arriba, el rey exhala por primera vez en un año, y cien criados recuerdan quiénes son.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Subir a despedirle",
+     "next": "paz"
+    }
+   ]
+  },
+  "colera": {
+   "id": "colera",
+   "title": "La ira del padre",
+   "text": "El rey grita que mientes. El hechizo se alimenta de su negación y la piedra empieza a arder.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Huir antes de que ceda la bóveda",
+     "next": "incendio"
+    }
+   ]
+  },
+  "paz": {
+   "id": "paz",
+   "title": "Ceniza en calma",
+   "text": "Aldric pronuncia el nombre de su hijo y deja de respirar. Orvandel amanece triste, que ya es más de lo que tenía.",
+   "choices": [],
+   "ending": "victory"
+  },
+  "preso": {
+   "id": "preso",
+   "title": "La celda blanda",
+   "text": "Te sientan en una silla cómoda y te piden que pienses en algo querido. Cuando sales, das las gracias sin saber por qué.",
+   "choices": [],
+   "ending": "defeat"
+  },
+  "incendio": {
+   "id": "incendio",
+   "title": "El palacio arde",
+   "text": "La Hermandad celebra desde la colina. El rey muere, sí, junto a todos los que dormían en las alas bajas.",
+   "choices": [],
+   "ending": "neutral"
+  }
+ }
+}
