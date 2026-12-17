@@ -334,7 +334,7 @@
   "traicion": {
    "id": "traicion",
    "title": "Gana el club",
-   "text": "Sir Aubrey se ocupa de los cabos sueltos con su cortesía habitual. El jueves siguiente llega una carta fechada antes: habla de ti.",
+   "text": "Para sir Aubrey, quien sabe algo es un cabo suelto, le haya estorbado o le haya ayudado. Se ocupa de todos con su cortesía habitual. El jueves siguiente llega una carta fechada antes: habla de ti.",
    "choices": [],
    "ending": "defeat"
   }

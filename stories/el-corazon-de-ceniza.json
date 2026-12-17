@@ -283,7 +283,7 @@
   "incendio": {
    "id": "incendio",
    "title": "El palacio arde",
-   "text": "La Hermandad celebra desde la colina. El rey muere, sí, junto a todos los que dormían en las alas bajas.",
+   "text": "Sea por la antorcha o porque el hechizo se desboca, la piedra prende desde la cripta y el palacio se viene abajo. El rey muere, sí, junto a todos los que dormían en las alas bajas. La Hermandad celebra desde la colina.",
    "choices": [],
    "ending": "neutral"
   }

@@ -283,7 +283,7 @@
     },
     {
      "id": "o3",
-     "label": "Ocultarla en la bodega hydropónica",
+     "label": "Ocultarla en la bodega hidropónica",
      "next": "secreto"
     }
    ]
@@ -305,7 +305,7 @@
   "motin": {
    "id": "motin",
    "title": "Cubierta en silencio",
-   "text": "El soporte vital falla en mitad del desastre. La nave seguirá avanzando mucho después de que nadie pueda corregir el rumbo.",
+   "text": "Nada se resuelve a tiempo: lo que empieza como una avería, un cierre o una votación a gritos acaba alcanzando las válvulas. El soporte vital falla en mitad del desastre. La nave seguirá avanzando mucho después de que nadie pueda corregir el rumbo.",
    "choices": [],
    "ending": "defeat"
   }

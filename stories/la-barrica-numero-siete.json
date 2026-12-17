@@ -340,7 +340,7 @@
   "bronca": {
    "id": "bronca",
    "title": "Jarras al aire",
-   "text": "La barrica estalla contra una columna y la tregua con ella.",
+   "text": "El alboroto salta de mesa en mesa. Vuelan las jarras y, antes de que nadie consiga explicarse, la tregua está rota.",
    "choices": [],
    "ending": "defeat"
   }
