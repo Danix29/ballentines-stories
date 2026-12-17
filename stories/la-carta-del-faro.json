@@ -1,0 +1,300 @@
+{
+ "schemaVersion": 1,
+ "id": "la-carta-del-faro",
+ "title": "La carta del faro ciego",
+ "summary": "El faro que guiaba el archipiélago se ha apagado y los barcos hundidos vuelven a puerto. Alguien vende las rutas a los muertos.",
+ "settingId": "archipielago-bruma",
+ "tags": [
+  "mar",
+  "piratas",
+  "fantasmas"
+ ],
+ "estimatedMinutes": 30,
+ "language": "es",
+ "credits": {
+  "author": "Equipo de Ballentine's Tavern",
+  "license": "CC BY 4.0",
+  "sourceName": "ballentines-stories (historia original)",
+  "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+  "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+  "thanks": "Gracias por jugarla en buena compañía."
+ },
+ "aiBrief": {
+  "premise": "Desde que el Faro Ciego se apagó, los pecios regresan de noche a Puerto Calma. La farera Ondina te da tres mareas para encenderlo.",
+  "gmSecrets": "El intendente de la Real Compañía apagó el faro y vende cartas falsas: los naufragios le reportan seguros. La lente está en su bodega. El capitán ahogado Ruy solo quiere que se pronuncie el nombre de su barco, La Paciencia.",
+  "keyNpcs": [
+   "Ondina: farera seca y leal",
+   "Intendente Varela: sonriente y avaro",
+   "Capitán Ruy: ahogado, educado, obstinado"
+  ],
+  "tone": "Aventura marinera con fondo de duelo"
+ },
+ "startNodeId": "inicio",
+ "nodes": {
+  "inicio": {
+   "id": "inicio",
+   "title": "Puerto Calma",
+   "text": "La niebla trae un olor a algas viejas. Un galeón atraca sin un alma en cubierta, y en su bitácora abierta está escrito tu nombre.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Subir al galeón",
+     "next": "galeon"
+    },
+    {
+     "id": "o2",
+     "label": "Visitar a la farera",
+     "next": "farera"
+    },
+    {
+     "id": "o3",
+     "label": "Preguntar en la lonja quién vende cartas",
+     "next": "lonja"
+    }
+   ]
+  },
+  "galeon": {
+   "id": "galeon",
+   "title": "El pecio",
+   "text": "La madera rezuma. Sentado en la toldilla, un capitán chorreante se quita el sombrero.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Escucharle sin retroceder",
+     "check": {
+      "stat": "temple",
+      "dc": 12,
+      "label": "Aguantar la mirada de un muerto",
+      "onSuccess": "capitan",
+      "onFail": "orilla"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Registrar el camarote mientras habla",
+     "check": {
+      "stat": "sigilo",
+      "dc": 13,
+      "label": "Coger algo sin ofenderle",
+      "onSuccess": "sello",
+      "onFail": "orilla"
+     }
+    }
+   ]
+  },
+  "capitan": {
+   "id": "capitan",
+   "title": "Ruy",
+   "text": "«Nadie ha vuelto a decir el nombre de mi barco», se lamenta. «La Paciencia. Recuérdalo y te deberé una».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Prometer que lo recordarás",
+     "next": "farera",
+     "setFlags": [
+      "nombre"
+     ]
+    }
+   ]
+  },
+  "sello": {
+   "id": "sello",
+   "title": "El sello",
+   "text": "En el cofre hay una carta náutica con el sello de la Real Compañía, fechada después del naufragio.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Llevártela a la lonja",
+     "next": "lonja",
+     "setFlags": [
+      "prueba"
+     ],
+     "addItems": [
+      "Carta falsa"
+     ]
+    }
+   ]
+  },
+  "orilla": {
+   "id": "orilla",
+   "title": "De vuelta al muelle",
+   "text": "Despiertas en las tablas, empapado, sin recordar cómo bajaste.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Buscar a la farera",
+     "next": "farera"
+    }
+   ]
+  },
+  "farera": {
+   "id": "farera",
+   "title": "Ondina",
+   "text": "«La lente no se rompió», dice Ondina, frotando un vacío donde debería estar. «Se la llevaron. Quedan dos mareas».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Pedirle su bote y su llave de la torre",
+     "next": "torre",
+     "addItems": [
+      "Llave del faro"
+     ]
+    },
+    {
+     "id": "o2",
+     "label": "Ir a la lonja a por el ladrón",
+     "next": "lonja"
+    }
+   ]
+  },
+  "lonja": {
+   "id": "lonja",
+   "title": "La subasta",
+   "text": "El intendente Varela remata una carta de una isla que no existe. Los compradores están pálidos y gotean.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Desenmascararlo delante de todos",
+     "next": "publico",
+     "requireFlag": "prueba"
+    },
+    {
+     "id": "o2",
+     "label": "Sonsacarle entre vinos",
+     "check": {
+      "stat": "labia",
+      "dc": 13,
+      "label": "Que presuma demasiado",
+      "onSuccess": "bodega",
+      "onFail": "matones"
+     }
+    },
+    {
+     "id": "o3",
+     "label": "Seguirle cuando se retire",
+     "check": {
+      "stat": "sigilo",
+      "dc": 12,
+      "label": "No perderle en la niebla",
+      "onSuccess": "bodega",
+      "onFail": "matones"
+     }
+    }
+   ]
+  },
+  "publico": {
+   "id": "publico",
+   "title": "A la vista de todos",
+   "text": "Extiendes la carta falsa sobre la mesa. Varela palidece; los muertos se levantan de sus sillas.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Exigir la lente",
+     "next": "bodega",
+     "setFlags": [
+      "acorralado"
+     ]
+    }
+   ]
+  },
+  "matones": {
+   "id": "matones",
+   "title": "Cuerdas y sal",
+   "text": "Sus hombres te atan a un noray justo cuando sube la marea.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Cortar las cuerdas contra los percebes",
+     "check": {
+      "stat": "temple",
+      "dc": 13,
+      "label": "Soltarte a tiempo",
+      "onSuccess": "bodega",
+      "onFail": "ahogado"
+     }
+    }
+   ]
+  },
+  "bodega": {
+   "id": "bodega",
+   "title": "La bodega",
+   "text": "Entre barriles, envuelta en una lona, la lente atrapa la poca luz que hay.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Cargarla hasta el faro",
+     "next": "torre",
+     "setFlags": [
+      "lente"
+     ],
+     "addItems": [
+      "Lente del faro"
+     ]
+    }
+   ]
+  },
+  "torre": {
+   "id": "torre",
+   "title": "El Faro Ciego",
+   "text": "La escalera de caracol gime. Abajo, los pecios se apiñan esperando rumbo.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Montar la lente y encender",
+     "check": {
+      "stat": "ingenio",
+      "dc": 12,
+      "label": "Alinear el cristal",
+      "onSuccess": "luz",
+      "onFail": "tiniebla"
+     },
+     "requireFlag": "lente"
+    },
+    {
+     "id": "o2",
+     "label": "Llamar a La Paciencia por su nombre desde la galería",
+     "next": "guia",
+     "requireFlag": "nombre"
+    },
+    {
+     "id": "o3",
+     "label": "Encender una hoguera con lo que haya",
+     "next": "tiniebla"
+    }
+   ]
+  },
+  "guia": {
+   "id": "guia",
+   "title": "La deuda del capitán",
+   "text": "Ruy sube sin mojar un solo peldaño y sostiene un fanal verde que ningún vivo podría encender. Los pecios le siguen mar adentro.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Quedarte a verlos partir",
+     "next": "luz"
+    }
+   ]
+  },
+  "luz": {
+   "id": "luz",
+   "title": "Rumbo",
+   "text": "El haz barre la niebla y cada barco encuentra por fin su sitio, los vivos en el puerto y los otros lejos de él.",
+   "choices": [],
+   "ending": "victory"
+  },
+  "tiniebla": {
+   "id": "tiniebla",
+   "title": "Sin faro",
+   "text": "La tercera marea trae la flota entera. Puerto Calma aprende a convivir con sus muertos.",
+   "choices": [],
+   "ending": "neutral"
+  },
+  "ahogado": {
+   "id": "ahogado",
+   "title": "La tercera marea",
+   "text": "El agua pasa de tu barbilla. Mañana atracarás con los demás.",
+   "choices": [],
+   "ending": "defeat"
+  }
+ }
+}

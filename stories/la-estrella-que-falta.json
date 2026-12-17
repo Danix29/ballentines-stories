@@ -1,0 +1,279 @@
+{
+ "schemaVersion": 1,
+ "id": "la-estrella-que-falta",
+ "title": "La estrella que falta",
+ "summary": "Una constelación ha cambiado de sitio y la caravana marcha en círculos. Algo bajo las ruinas está reescribiendo el cielo.",
+ "settingId": "dunas-obsidiana",
+ "tags": [
+  "desierto",
+  "astronomía",
+  "ruinas"
+ ],
+ "estimatedMinutes": 30,
+ "language": "es",
+ "credits": {
+  "author": "Equipo de Ballentine's Tavern",
+  "license": "CC BY 4.0",
+  "sourceName": "ballentines-stories (historia original)",
+  "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+  "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+  "thanks": "Gracias por jugarla en buena compañía."
+ },
+ "aiBrief": {
+  "premise": "La caravana del Gremio lleva tres noches pasando junto a la misma estatua. La lectora Nerea jura que falta una estrella.",
+  "gmSecrets": "Un astrolabio colosal bajo las ruinas sigue funcionando y lo mueve el jefe de los saqueadores, Omar, para desviar caravanas. La estatua guardiana despierta si se le da agua. El cielo vuelve a su sitio al retirar la pieza de obsidiana.",
+  "keyNpcs": [
+   "Nerea: lectora del cielo, meticulosa",
+   "Maestro Idris: caravanero terco",
+   "Omar: saqueador con sed y deudas"
+  ],
+  "tone": "Aventura arcana, misterio y asombro"
+ },
+ "startNodeId": "inicio",
+ "nodes": {
+  "inicio": {
+   "id": "inicio",
+   "title": "La tercera noche",
+   "text": "Los camellos resoplan ante la misma cabeza de basalto. Idris maldice; Nerea no baja los ojos del cielo.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Ayudar a Nerea a medir las estrellas",
+     "next": "cielo"
+    },
+    {
+     "id": "o2",
+     "label": "Examinar la estatua",
+     "next": "estatua"
+    },
+    {
+     "id": "o3",
+     "label": "Seguir unas huellas que no son vuestras",
+     "next": "huellas"
+    }
+   ]
+  },
+  "cielo": {
+   "id": "cielo",
+   "title": "El cuadrante",
+   "text": "Nerea te presta su cuadrante. «Si la Guardiana del sur no está, alguien la ha quitado».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Calcular hacia dónde apuntaba",
+     "check": {
+      "stat": "ingenio",
+      "dc": 13,
+      "label": "Reconstruir el cielo de ayer",
+      "onSuccess": "rumbo",
+      "onFail": "confusion"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Preguntar a Idris por las ruinas cercanas",
+     "next": "estatua"
+    }
+   ]
+  },
+  "rumbo": {
+   "id": "rumbo",
+   "title": "El punto ciego",
+   "text": "Las cuentas señalan bajo la estatua: la luz que falta se hundió en la tierra, por así decirlo.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Volver a la estatua con el mapa",
+     "next": "estatua",
+     "setFlags": [
+      "mapa"
+     ],
+     "addItems": [
+      "Mapa estelar"
+     ]
+    }
+   ]
+  },
+  "confusion": {
+   "id": "confusion",
+   "title": "Cifras que bailan",
+   "text": "Cada cálculo da un resultado distinto. Amanece sin que sepas dónde estás.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Acercarte a la estatua",
+     "next": "estatua"
+    }
+   ]
+  },
+  "estatua": {
+   "id": "estatua",
+   "title": "La Guardiana enterrada",
+   "text": "La arena repite, con tu voz, una frase que aún no has dicho: «Dale agua».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Verter tu odre en sus labios",
+     "next": "despierta"
+    },
+    {
+     "id": "o2",
+     "label": "Buscar una entrada a su espalda",
+     "check": {
+      "stat": "sigilo",
+      "dc": 12,
+      "label": "Deslizarte por la grieta",
+      "onSuccess": "galeria",
+      "onFail": "derrumbe"
+     }
+    }
+   ]
+  },
+  "despierta": {
+   "id": "despierta",
+   "title": "Ojos abiertos",
+   "text": "La piedra bebe. Un párpado del tamaño de una tienda se alza y una mano señala la escalera oculta.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Bajar con su bendición",
+     "next": "galeria",
+     "setFlags": [
+      "guardiana"
+     ]
+    }
+   ]
+  },
+  "huellas": {
+   "id": "huellas",
+   "title": "Los saqueadores",
+   "text": "Junto a un pozo seco, Omar y los suyos se reparten brújulas robadas.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Ofrecerles un trato",
+     "check": {
+      "stat": "labia",
+      "dc": 13,
+      "label": "Que te tomen por socio",
+      "onSuccess": "socio",
+      "onFail": "cautivo"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Volver y avisar a la caravana",
+     "next": "estatua"
+    }
+   ]
+  },
+  "socio": {
+   "id": "socio",
+   "title": "Entre ladrones",
+   "text": "Omar presume: «Muevo una ruedecita y las caravanas vienen solas». Te tiende una antorcha.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Acompañarle abajo",
+     "next": "galeria",
+     "setFlags": [
+      "omar"
+     ]
+    }
+   ]
+  },
+  "cautivo": {
+   "id": "cautivo",
+   "title": "Atado al pozo",
+   "text": "Te dejan al sol con las muñecas sujetas.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Aflojar la cuerda",
+     "check": {
+      "stat": "temple",
+      "dc": 12,
+      "label": "No desfallecer",
+      "onSuccess": "estatua",
+      "onFail": "roto"
+     }
+    }
+   ]
+  },
+  "derrumbe": {
+   "id": "derrumbe",
+   "title": "La grieta cede",
+   "text": "La arena se te viene encima y apenas sacas la cabeza.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Rodear hasta la cara de la estatua",
+     "next": "estatua"
+    }
+   ]
+  },
+  "galeria": {
+   "id": "galeria",
+   "title": "El astrolabio",
+   "text": "Anillos de bronce y obsidiana giran sobre un cielo en miniatura. Falta una luz, atrapada bajo una pieza negra.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Retirar la pieza con la ayuda de la Guardiana",
+     "next": "cielo_ok",
+     "requireFlag": "guardiana"
+    },
+    {
+     "id": "o2",
+     "label": "Forzar el mecanismo",
+     "check": {
+      "stat": "temple",
+      "dc": 14,
+      "label": "Frenar los anillos",
+      "onSuccess": "cielo_ok",
+      "onFail": "roto"
+     }
+    },
+    {
+     "id": "o3",
+     "label": "Ajustarlo siguiendo tu mapa",
+     "check": {
+      "stat": "ingenio",
+      "dc": 12,
+      "label": "Recolocar la constelación",
+      "onSuccess": "cielo_ok",
+      "onFail": "roto"
+     },
+     "requireFlag": "mapa"
+    },
+    {
+     "id": "o4",
+     "label": "Vender el secreto a medias con Omar",
+     "next": "negocio",
+     "requireFlag": "omar"
+    }
+   ]
+  },
+  "cielo_ok": {
+   "id": "cielo_ok",
+   "title": "La Guardiana vuelve",
+   "text": "La estrella asciende por el hueco del techo. Los camellos levantan la cabeza: ya saben ir a casa.",
+   "choices": [],
+   "ending": "victory"
+  },
+  "negocio": {
+   "id": "negocio",
+   "title": "Peaje del cielo",
+   "text": "Os hacéis ricos cobrando por el camino correcto. Algunas noches evitas mirar arriba.",
+   "choices": [],
+   "ending": "neutral"
+  },
+  "roto": {
+   "id": "roto",
+   "title": "El cielo perdido",
+   "text": "La estrella no vuelve a su sitio. Sin ella no hay rumbo, y el desierto se queda con quienes caminaban fiándose del cielo.",
+   "choices": [],
+   "ending": "defeat"
+  }
+ }
+}

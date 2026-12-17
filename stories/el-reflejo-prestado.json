@@ -1,0 +1,313 @@
+{
+ "schemaVersion": 1,
+ "id": "el-reflejo-prestado",
+ "title": "El reflejo prestado",
+ "summary": "Tu reflejo saluda con un segundo de retraso y te entrega una entrada para la feria. Si no vas, irá él.",
+ "settingId": "feria-espejos",
+ "tags": [
+  "terror",
+  "feria",
+  "identidad"
+ ],
+ "estimatedMinutes": 30,
+ "language": "es",
+ "credits": {
+  "author": "Equipo de Ballentine's Tavern",
+  "license": "CC BY 4.0",
+  "sourceName": "ballentines-stories (historia original)",
+  "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+  "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+  "thanks": "Gracias por jugarla en buena compañía."
+ },
+ "aiBrief": {
+  "premise": "La Feria de los Espejos acampa en las afueras. Cambia deseos por reflejos, y quienes los entregan vuelven convertidos en otros.",
+  "gmSecrets": "El maestro de pista, Sr. Vidal, necesita cien reflejos para volver a tener el suyo. El contrato se anula si el dueño rompe su propio espejo sin desear nada. La pitonisa Madama Lux fue la primera víctima.",
+  "keyNpcs": [
+   "Sr. Vidal: encantador e insaciable",
+   "Madama Lux: pitonisa cansada",
+   "Tino: niño que busca a su madre verdadera"
+  ],
+  "tone": "Terror gótico onírico, sin casquería"
+ },
+ "startNodeId": "inicio",
+ "nodes": {
+  "inicio": {
+   "id": "inicio",
+   "title": "La entrada",
+   "text": "En el espejo del recibidor, tu otro yo deja un billete sobre la repisa. Al bajar la vista, el billete está en la tuya.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Ir a la feria esta noche",
+     "next": "entrada"
+    },
+    {
+     "id": "o2",
+     "label": "Cubrir todos los espejos de casa",
+     "next": "casa"
+    }
+   ]
+  },
+  "casa": {
+   "id": "casa",
+   "title": "Sábanas",
+   "text": "Bajo la tela, algo golpea con los nudillos, con paciencia. Cuando paras de escuchar, la puerta de la calle se cierra sola.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Seguir tus propios pasos hasta la feria",
+     "next": "entrada",
+     "setFlags": [
+      "tarde"
+     ]
+    }
+   ]
+  },
+  "entrada": {
+   "id": "entrada",
+   "title": "Bajo las bombillas",
+   "text": "Huele a caramelo quemado. Un niño te tira de la manga: su madre ha salido riendo y no lo ha reconocido.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Ayudar al niño",
+     "next": "tino"
+    },
+    {
+     "id": "o2",
+     "label": "Consultar a la pitonisa",
+     "next": "lux"
+    },
+    {
+     "id": "o3",
+     "label": "Entrar en la carpa principal",
+     "next": "pista"
+    }
+   ]
+  },
+  "tino": {
+   "id": "tino",
+   "title": "Tino",
+   "text": "«Ella tenía una cicatriz aquí», dice señalando la ceja izquierda. «La que salió la tiene en la derecha».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Prometerle que la encontrarás",
+     "next": "lux",
+     "setFlags": [
+      "promesa"
+     ]
+    },
+    {
+     "id": "o2",
+     "label": "Llevarle a buscar entre los espejos",
+     "check": {
+      "stat": "empatia",
+      "dc": 12,
+      "label": "Calmar al niño",
+      "onSuccess": "madre",
+      "onFail": "perdido"
+     }
+    }
+   ]
+  },
+  "lux": {
+   "id": "lux",
+   "title": "Madama Lux",
+   "text": "La pitonisa te devuelve la moneda antes de que la saques. «No leo manos de quien aún es dos».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Convencerla de que hable",
+     "check": {
+      "stat": "labia",
+      "dc": 13,
+      "label": "Recordarle quién fue",
+      "onSuccess": "secreto",
+      "onFail": "echado"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Hurtarle las cartas",
+     "check": {
+      "stat": "sigilo",
+      "dc": 12,
+      "label": "Coger la carta marcada",
+      "onSuccess": "secreto",
+      "onFail": "echado"
+     }
+    }
+   ]
+  },
+  "secreto": {
+   "id": "secreto",
+   "title": "La cláusula",
+   "text": "«Rompe tu espejo sin pedirle nada», susurra. «Los que desean, pierden». Te da una piedra envuelta en seda.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Ir al laberinto",
+     "next": "laberinto",
+     "setFlags": [
+      "clave"
+     ],
+     "addItems": [
+      "Piedra envuelta"
+     ]
+    }
+   ]
+  },
+  "echado": {
+   "id": "echado",
+   "title": "Fuera de la carpa",
+   "text": "Corre la cortina en tus narices.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Probar en la carpa principal",
+     "next": "pista"
+    }
+   ]
+  },
+  "pista": {
+   "id": "pista",
+   "title": "El maestro",
+   "text": "El Sr. Vidal hace una reverencia sin sombra. «¿Qué deseas? Todos desean algo».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Pedirle algo que anhelas",
+     "next": "trato"
+    },
+    {
+     "id": "o2",
+     "label": "Negarte y sostenerle la mirada",
+     "check": {
+      "stat": "temple",
+      "dc": 13,
+      "label": "No desear nada",
+      "onSuccess": "laberinto",
+      "onFail": "trato"
+     }
+    }
+   ]
+  },
+  "trato": {
+   "id": "trato",
+   "title": "El deseo",
+   "text": "Se cumple al instante, y es precioso. Tu reflejo empieza a alejarse por el pasillo de cristal.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Perseguirlo",
+     "next": "laberinto",
+     "setFlags": [
+      "debe"
+     ]
+    }
+   ]
+  },
+  "laberinto": {
+   "id": "laberinto",
+   "title": "Cien tús",
+   "text": "Pasillos de azogue. En cada uno camina alguien que dejó aquí su cara.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Buscar a la madre de Tino",
+     "next": "madre",
+     "requireFlag": "promesa"
+    },
+    {
+     "id": "o2",
+     "label": "Encontrar tu espejo y romperlo con la piedra",
+     "next": "roto",
+     "requireFlag": "clave"
+    },
+    {
+     "id": "o3",
+     "label": "Guiarte por la respiración del reflejo",
+     "check": {
+      "stat": "ingenio",
+      "dc": 13,
+      "label": "Distinguir el tuyo",
+      "onSuccess": "frente",
+      "onFail": "perdido"
+     }
+    },
+    {
+     "id": "o4",
+     "label": "Entregarte a cambio de que suelten a los demás",
+     "next": "canje"
+    }
+   ]
+  },
+  "madre": {
+   "id": "madre",
+   "title": "La cicatriz correcta",
+   "text": "La encuentras sentada, cicatriz a la izquierda. Te coge la mano como quien despierta.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Sacarla por donde entraste",
+     "next": "frente",
+     "setFlags": [
+      "madre"
+     ]
+    }
+   ]
+  },
+  "frente": {
+   "id": "frente",
+   "title": "Cara a cara",
+   "text": "Tu reflejo te espera. «Yo lo haría mejor que tú», dice, y no suena a mentira.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Romper el espejo sin discutir",
+     "check": {
+      "stat": "temple",
+      "dc": 12,
+      "label": "No entrar en su juego",
+      "onSuccess": "roto",
+      "onFail": "perdido"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Explicarle por qué tu vida es tuya",
+     "check": {
+      "stat": "empatia",
+      "dc": 14,
+      "label": "Reconciliarte con él",
+      "onSuccess": "roto",
+      "onFail": "perdido",
+      "onCritSuccess": "roto"
+     }
+    }
+   ]
+  },
+  "roto": {
+   "id": "roto",
+   "title": "Cristal en la hierba",
+   "text": "La feria amanece vacía, con cien personas descalzas parpadeando al sol. En tu recibidor, el reflejo vuelve a ir a la vez que tú.",
+   "choices": [],
+   "ending": "victory"
+  },
+  "canje": {
+   "id": "canje",
+   "title": "El nuevo número",
+   "text": "Los demás salen. Tú saludas desde dentro, con un segundo de retraso, a quien quiera mirar.",
+   "choices": [],
+   "ending": "neutral"
+  },
+  "perdido": {
+   "id": "perdido",
+   "title": "Sonrisa ajena",
+   "text": "Alguien con tu cara cena esta noche en tu casa y todos comentan lo amable que está.",
+   "choices": [],
+   "ending": "defeat"
+  }
+ }
+}

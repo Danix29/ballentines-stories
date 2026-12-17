@@ -1,0 +1,362 @@
+{
+ "schemaVersion": 1,
+ "id": "la-ultima-semilla",
+ "title": "La última semilla",
+ "summary": "El pozo del Refugio se ha vuelto salado. Queda un saco de semillas y alguien dentro está vendiendo vuestra posición.",
+ "settingId": "apocaliptico",
+ "tags": [
+  "supervivencia",
+  "yermo",
+  "decisión"
+ ],
+ "estimatedMinutes": 30,
+ "language": "es",
+ "credits": {
+  "author": "Equipo de Ballentine's Tavern",
+  "license": "CC BY 4.0",
+  "sourceName": "ballentines-stories (historia original)",
+  "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+  "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+  "thanks": "Gracias por jugarla en buena compañía."
+ },
+ "aiBrief": {
+  "premise": "Veinte años después del Silencio, el Refugio tiene una semana de agua. Sales a buscar la vieja desaladora.",
+  "gmSecrets": "La desaladora funciona si se le devuelve la membrana que robó Teresa, la encargada del agua, para cambiarla por medicinas para su hijo. Los Carroñeros esperan en el paso. El Predicador del Alba sabe el camino viejo.",
+  "keyNpcs": [
+   "Teresa: encargada del agua, desesperada",
+   "Lobo: jefe carroñero pragmático",
+   "El Predicador: mudo, lúcido"
+  ],
+  "tone": "Posapocalíptico sobrio y humano"
+ },
+ "startNodeId": "inicio",
+ "nodes": {
+  "inicio": {
+   "id": "inicio",
+   "title": "Agua salada",
+   "text": "El cubo sube blanco de sal. Teresa anuncia que quedan siete días, y no mira a nadie al decirlo.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Salir hacia la desaladora",
+     "next": "camino"
+    },
+    {
+     "id": "o2",
+     "label": "Vigilar a quién hace señales por la noche",
+     "next": "senales"
+    },
+    {
+     "id": "o3",
+     "label": "Revisar las reservas",
+     "next": "reservas"
+    }
+   ]
+  },
+  "reservas": {
+   "id": "reservas",
+   "title": "El almacén",
+   "text": "Faltan cajas de filtros y sobra un frasco de antibiótico que nadie ha declarado.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Deducir quién ha estado aquí",
+     "check": {
+      "stat": "ingenio",
+      "dc": 12,
+      "label": "Leer las huellas en el polvo",
+      "onSuccess": "sospecha",
+      "onFail": "nada"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Salir ya hacia la desaladora",
+     "next": "camino"
+    }
+   ]
+  },
+  "sospecha": {
+   "id": "sospecha",
+   "title": "Las huellas",
+   "text": "Son de bota pequeña, con el tacón gastado: las de Teresa.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Hablar con ella",
+     "next": "teresa"
+    }
+   ]
+  },
+  "nada": {
+   "id": "nada",
+   "title": "Polvo sobre polvo",
+   "text": "No sacas nada en claro.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Ponerte en camino",
+     "next": "camino"
+    }
+   ]
+  },
+  "senales": {
+   "id": "senales",
+   "title": "Un espejo",
+   "text": "Desde el tejado, alguien lanza destellos hacia las lomas.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Acercarte sin ser visto",
+     "check": {
+      "stat": "sigilo",
+      "dc": 13,
+      "label": "Trepar en silencio",
+      "onSuccess": "teresa",
+      "onFail": "nada"
+     }
+    }
+   ]
+  },
+  "teresa": {
+   "id": "teresa",
+   "title": "Teresa",
+   "text": "«Mi hijo se moría. Cambié la membrana por esto». Levanta el frasco sin orgullo.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Perdonarla y pedirle que venga",
+     "check": {
+      "stat": "empatia",
+      "dc": 13,
+      "label": "Que confíe en ti",
+      "onSuccess": "aliada",
+      "onFail": "encierro"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Denunciarla ante el Refugio",
+     "next": "encierro"
+    }
+   ]
+  },
+  "aliada": {
+   "id": "aliada",
+   "title": "Dos mochilas",
+   "text": "«Sé dónde la guardan», dice.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Partir juntos",
+     "next": "camino",
+     "setFlags": [
+      "teresa"
+     ]
+    }
+   ]
+  },
+  "encierro": {
+   "id": "encierro",
+   "title": "La puerta cerrada",
+   "text": "Teresa queda bajo llave y se lleva consigo lo que sabe.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Partir solo",
+     "next": "camino"
+    }
+   ]
+  },
+  "camino": {
+   "id": "camino",
+   "title": "El paso",
+   "text": "Entre camiones oxidados se bifurca el camino. Humo de hoguera a la izquierda, un hombre rezando a la derecha.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Negociar con los Carroñeros",
+     "check": {
+      "stat": "labia",
+      "dc": 13,
+      "label": "Ofrecer un trato",
+      "onSuccess": "trato",
+      "onFail": "emboscada"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Seguir al Predicador",
+     "next": "predicador"
+    },
+    {
+     "id": "o3",
+     "label": "Entrar de noche en su campamento",
+     "check": {
+      "stat": "sigilo",
+      "dc": 13,
+      "label": "Robar la membrana",
+      "onSuccess": "membrana",
+      "onFail": "emboscada"
+     }
+    }
+   ]
+  },
+  "predicador": {
+   "id": "predicador",
+   "title": "El camino viejo",
+   "text": "El mudo camina por el lecho seco sin mirar atrás y señala la desaladora en el horizonte.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Llegar a la planta",
+     "next": "planta",
+     "setFlags": [
+      "atajo"
+     ]
+    }
+   ]
+  },
+  "trato": {
+   "id": "trato",
+   "title": "Lobo",
+   "text": "«La pieza por la mitad del agua que salga. Para siempre».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Aceptar el reparto",
+     "next": "planta",
+     "setFlags": [
+      "pacto",
+      "pieza"
+     ],
+     "addItems": [
+      "Membrana"
+     ]
+    },
+    {
+     "id": "o2",
+     "label": "Regatear",
+     "check": {
+      "stat": "labia",
+      "dc": 14,
+      "label": "Bajar el precio",
+      "onSuccess": "generoso",
+      "onFail": "emboscada"
+     }
+    }
+   ]
+  },
+  "generoso": {
+   "id": "generoso",
+   "title": "Un cuarto",
+   "text": "Lobo escupe en la mano y acepta un cuarto. Por poco no se ríe.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Ir a la planta",
+     "next": "planta",
+     "setFlags": [
+      "pacto",
+      "pieza"
+     ],
+     "addItems": [
+      "Membrana"
+     ]
+    }
+   ]
+  },
+  "membrana": {
+   "id": "membrana",
+   "title": "La pieza",
+   "text": "La tienes envuelta en tu camisa y nadie ha despertado.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Correr a la planta",
+     "next": "planta",
+     "setFlags": [
+      "pieza"
+     ],
+     "addItems": [
+      "Membrana"
+     ]
+    }
+   ]
+  },
+  "emboscada": {
+   "id": "emboscada",
+   "title": "Cañones oxidados",
+   "text": "Te rodean junto a la hoguera.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Escapar entre los camiones",
+     "check": {
+      "stat": "temple",
+      "dc": 13,
+      "label": "Correr herido",
+      "onSuccess": "planta",
+      "onFail": "seco"
+     }
+    }
+   ]
+  },
+  "planta": {
+   "id": "planta",
+   "title": "La desaladora",
+   "text": "Las bombas duermen bajo una capa de sal. El panel aún tiene luz.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Montar la membrana",
+     "next": "agua",
+     "requireFlag": "pieza"
+    },
+    {
+     "id": "o2",
+     "label": "Improvisar un filtro con lona y carbón",
+     "check": {
+      "stat": "ingenio",
+      "dc": 14,
+      "label": "Construir lo imposible",
+      "onSuccess": "agua_poca",
+      "onFail": "seco"
+     }
+    },
+    {
+     "id": "o3",
+     "label": "Volver a por Teresa, que sabe dónde está la pieza",
+     "next": "agua",
+     "requireFlag": "teresa"
+    },
+    {
+     "id": "o4",
+     "label": "Abandonar el Refugio y plantar las semillas en otro sitio",
+     "next": "agua_poca"
+    }
+   ]
+  },
+  "agua": {
+   "id": "agua",
+   "title": "Agua dulce",
+   "text": "El primer chorro sale turbio y el segundo, claro. Este año habrá brotes.",
+   "choices": [],
+   "ending": "victory"
+  },
+  "agua_poca": {
+   "id": "agua_poca",
+   "title": "Seguir vivos",
+   "text": "No es la victoria que imaginabas: poca agua o una tierra nueva lejos de los tuyos. El saco de semillas sigue contigo, esperando.",
+   "choices": [],
+   "ending": "neutral"
+  },
+  "seco": {
+   "id": "seco",
+   "title": "Sal",
+   "text": "No vuelves con agua. En el Refugio alguien mira el camino cada tarde hasta que deja de tener fuerzas para hacerlo.",
+   "choices": [],
+   "ending": "defeat"
+  }
+ }
+}

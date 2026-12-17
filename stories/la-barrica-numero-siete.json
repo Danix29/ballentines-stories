@@ -1,0 +1,348 @@
+{
+ "schemaVersion": 1,
+ "id": "la-barrica-numero-siete",
+ "title": "La barrica número siete",
+ "summary": "La barrica que sellará la tregua entre tres casas suena a hueco, y alguien jura haberla oído respirar.",
+ "settingId": "taberna-medieval",
+ "tags": [
+  "taberna",
+  "intriga",
+  "humor negro"
+ ],
+ "estimatedMinutes": 30,
+ "language": "es",
+ "credits": {
+  "author": "Equipo de Ballentine's Tavern",
+  "license": "CC BY 4.0",
+  "sourceName": "ballentines-stories (historia original)",
+  "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+  "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+  "thanks": "Gracias por jugarla en buena compañía."
+ },
+ "aiBrief": {
+  "premise": "Mañana las casas beberán de la barrica siete para sellar la paz. Esta noche la barrica respira.",
+  "gmSecrets": "Dentro se esconde Nuño, heredero de Valdor, huyendo de una boda pactada con la hija del gremio, Elvira, que tampoco la quiere. El mayordomo Roque quiere usar el escándalo para romper la tregua.",
+  "keyNpcs": [
+   "Ferrán: tabernero sufrido",
+   "Elvira: mercader lúcida",
+   "Roque: mayordomo untuoso"
+  ],
+  "tone": "Intriga ligera con humor seco"
+ },
+ "startNodeId": "inicio",
+ "nodes": {
+  "inicio": {
+   "id": "inicio",
+   "title": "La bodega",
+   "text": "Ferrán golpea la barrica siete con los nudillos. La barrica estornuda.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Hablarle a la barrica",
+     "next": "barrica"
+    },
+    {
+     "id": "o2",
+     "label": "Preguntar quién ha bajado esta noche",
+     "next": "ferran"
+    },
+    {
+     "id": "o3",
+     "label": "Subir a observar a los invitados",
+     "next": "salon"
+    }
+   ]
+  },
+  "barrica": {
+   "id": "barrica",
+   "title": "La madera habla",
+   "text": "«Si me destapan, hay guerra», susurra una voz con resaca.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Convencerle de que salga",
+     "check": {
+      "stat": "labia",
+      "dc": 13,
+      "label": "Que confíe en ti",
+      "onSuccess": "nuno",
+      "onFail": "roncos"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Mirar por el tapón",
+     "check": {
+      "stat": "sigilo",
+      "dc": 11,
+      "label": "Espiar sin asustarle",
+      "onSuccess": "anillo",
+      "onFail": "roncos"
+     }
+    }
+   ]
+  },
+  "anillo": {
+   "id": "anillo",
+   "title": "Un sello",
+   "text": "Por el agujero brilla un anillo con el halcón de Valdor.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Ir al salón a ver quién falta",
+     "next": "salon",
+     "setFlags": [
+      "anillo"
+     ]
+    }
+   ]
+  },
+  "roncos": {
+   "id": "roncos",
+   "title": "Hipo",
+   "text": "La barrica se queda muda, salvo por el hipo.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Preguntar al tabernero",
+     "next": "ferran"
+    }
+   ]
+  },
+  "ferran": {
+   "id": "ferran",
+   "title": "Ferrán",
+   "text": "«Yo solo le di una manta. Y vino. Mucho vino, que estaba en su derecho».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Apelar a su conciencia",
+     "check": {
+      "stat": "empatia",
+      "dc": 12,
+      "label": "Que se sincere",
+      "onSuccess": "roque_dato",
+      "onFail": "evasivas"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Subir al salón",
+     "next": "salon"
+    }
+   ]
+  },
+  "roque_dato": {
+   "id": "roque_dato",
+   "title": "El mayordomo",
+   "text": "«Roque me pagó por no mirar. Quiere que lo encuentren borracho delante de todos».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Volver a la barrica con esto",
+     "next": "nuno",
+     "setFlags": [
+      "roque"
+     ]
+    }
+   ]
+  },
+  "evasivas": {
+   "id": "evasivas",
+   "title": "Trapo y jarra",
+   "text": "Ferrán limpia la misma jarra hasta casi borrarla.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Subir al salón",
+     "next": "salon"
+    }
+   ]
+  },
+  "salon": {
+   "id": "salon",
+   "title": "El salón",
+   "text": "Las casas se miran por encima de las copas. Elvira bosteza. Roque cuenta barricas con el dedo.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Sentarte junto a Elvira",
+     "next": "elvira"
+    },
+    {
+     "id": "o2",
+     "label": "Registrar la escarcela de Roque",
+     "check": {
+      "stat": "sigilo",
+      "dc": 13,
+      "label": "Meter la mano",
+      "onSuccess": "nota",
+      "onFail": "pillado"
+     }
+    },
+    {
+     "id": "o3",
+     "label": "Bajar antes de que bajen ellos",
+     "next": "nuno"
+    }
+   ]
+  },
+  "elvira": {
+   "id": "elvira",
+   "title": "La novia",
+   "text": "«Si Nuño aparece, me caso. Si no aparece, me declaro ofendida y libre. Adivina qué prefiero».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Proponerle un arreglo que salve la tregua",
+     "check": {
+      "stat": "ingenio",
+      "dc": 13,
+      "label": "Buscar otra alianza",
+      "onSuccess": "pacto",
+      "onFail": "evasivas2"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Bajar con ella a la bodega",
+     "next": "nuno",
+     "setFlags": [
+      "elvira"
+     ]
+    }
+   ]
+  },
+  "evasivas2": {
+   "id": "evasivas2",
+   "title": "No basta",
+   "text": "«Bonito. No firmaría ni mi padre borracho».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Bajar a la bodega",
+     "next": "nuno"
+    }
+   ]
+  },
+  "pacto": {
+   "id": "pacto",
+   "title": "Barriles en vez de bodas",
+   "text": "Una sociedad de vinos a partes iguales une más que un anillo.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Contárselo a Nuño",
+     "next": "nuno",
+     "setFlags": [
+      "plan"
+     ]
+    }
+   ]
+  },
+  "nota": {
+   "id": "nota",
+   "title": "La prueba",
+   "text": "Una nota de Roque: «Destapad la siete antes del brindis».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Bajar con la nota",
+     "next": "nuno",
+     "setFlags": [
+      "nota"
+     ],
+     "addItems": [
+      "Nota de Roque"
+     ]
+    }
+   ]
+  },
+  "pillado": {
+   "id": "pillado",
+   "title": "Manos arriba",
+   "text": "Roque chilla que hay un ladrón.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Salir del paso con una anécdota",
+     "check": {
+      "stat": "labia",
+      "dc": 12,
+      "label": "Que se rían contigo",
+      "onSuccess": "nuno",
+      "onFail": "bronca"
+     }
+    }
+   ]
+  },
+  "nuno": {
+   "id": "nuno",
+   "title": "Nuño sale",
+   "text": "El heredero emerge morado hasta las cejas. Arriba ya piden el vino del brindis.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Presentar juntos el pacto de los barriles",
+     "next": "brindis",
+     "requireFlag": "plan"
+    },
+    {
+     "id": "o2",
+     "label": "Desenmascarar a Roque con su nota",
+     "next": "brindis",
+     "requireFlag": "nota"
+    },
+    {
+     "id": "o3",
+     "label": "Sustituirlo en la barrica por Roque",
+     "next": "brindis",
+     "requireFlag": "roque"
+    },
+    {
+     "id": "o4",
+     "label": "Sacar a Nuño por el pozo del patio",
+     "check": {
+      "stat": "sigilo",
+      "dc": 12,
+      "label": "Que nadie le vea",
+      "onSuccess": "fuga",
+      "onFail": "bronca"
+     }
+    },
+    {
+     "id": "o5",
+     "label": "Pedirle que dé la cara y diga la verdad",
+     "check": {
+      "stat": "temple",
+      "dc": 13,
+      "label": "Darle valor",
+      "onSuccess": "brindis",
+      "onFail": "bronca"
+     }
+    }
+   ]
+  },
+  "brindis": {
+   "id": "brindis",
+   "title": "Salud",
+   "text": "Sea por un pacto, por una prueba o por una carcajada, esa noche las tres casas beben juntas. La tregua se firma y Ferrán cobra doble.",
+   "choices": [],
+   "ending": "victory"
+  },
+  "fuga": {
+   "id": "fuga",
+   "title": "Pozo arriba",
+   "text": "Nuño huye, Elvira se declara ofendida y la tregua queda colgando de un hilo hasta primavera.",
+   "choices": [],
+   "ending": "neutral"
+  },
+  "bronca": {
+   "id": "bronca",
+   "title": "Jarras al aire",
+   "text": "La barrica estalla contra una columna y la tregua con ella.",
+   "choices": [],
+   "ending": "defeat"
+  }
+ }
+}

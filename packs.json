@@ -1,0 +1,35 @@
+[
+ {
+  "id": "travesias-y-fronteras",
+  "title": "Travesías y Fronteras",
+  "description": "Mares con niebla, desiertos, vías de hierro y la fosa más honda.",
+  "storyIds": [
+   "la-carta-del-faro",
+   "la-estrella-que-falta",
+   "el-ultimo-vagon",
+   "turno-de-noche"
+  ]
+ },
+ {
+  "id": "sombras-y-misterio",
+  "title": "Sombras y Misterio",
+  "description": "Cortes marchitas, tabernas, nieblas de Londres y ferias de espejos.",
+  "storyIds": [
+   "el-corazon-de-ceniza",
+   "la-barrica-numero-siete",
+   "el-inquilino-del-numero-trece",
+   "el-reflejo-prestado"
+  ]
+ },
+ {
+  "id": "mundos-lejanos",
+  "title": "Mundos Lejanos",
+  "description": "Neón, naves generacionales, el yermo y un imperio de ceniza.",
+  "storyIds": [
+   "recuerdos-de-segunda-mano",
+   "la-capsula-nueve",
+   "la-ultima-semilla",
+   "el-farol-que-marca"
+  ]
+ }
+]

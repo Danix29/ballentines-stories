@@ -1,0 +1,329 @@
+{
+ "schemaVersion": 1,
+ "id": "recuerdos-de-segunda-mano",
+ "title": "Recuerdos de segunda mano",
+ "summary": "Un corredor ofrece memorias usadas. Una de ellas es tuya, y no la vendiste.",
+ "settingId": "cyberpunk",
+ "tags": [
+  "neón",
+  "memoria",
+  "atraco"
+ ],
+ "estimatedMinutes": 30,
+ "language": "es",
+ "credits": {
+  "author": "Equipo de Ballentine's Tavern",
+  "license": "CC BY 4.0",
+  "sourceName": "ballentines-stories (historia original)",
+  "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+  "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+  "thanks": "Gracias por jugarla en buena compañía."
+ },
+ "aiBrief": {
+  "premise": "En el mercado nocturno de Lavapiés 2089 alguien subasta tu noche del 3 de marzo, una noche que no recuerdas haber perdido.",
+  "gmSecrets": "Tú mismo la vendiste para proteger a tu hermana Noa, testigo de un homicidio de la Corporación Aurelia: olvidar era la única forma de no delatarla bajo escáner. El corredor Salas quiere venderla a Aurelia.",
+  "keyNpcs": [
+   "Salas: corredor amable y sin escrúpulos",
+   "Noa: tu hermana, técnica de red",
+   "Agente Ferro: seguridad de Aurelia"
+  ],
+  "tone": "Neo-noir íntimo y tenso"
+ },
+ "startNodeId": "inicio",
+ "nodes": {
+  "inicio": {
+   "id": "inicio",
+   "title": "Lote 41",
+   "text": "La pantalla muestra una escalera mojada y una mano: la tuya, con tu cicatriz. «Puja inicial, seiscientos».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Pujar por tu propio recuerdo",
+     "next": "puja"
+    },
+    {
+     "id": "o2",
+     "label": "Seguir al corredor",
+     "next": "trastienda"
+    },
+    {
+     "id": "o3",
+     "label": "Llamar a Noa",
+     "next": "noa"
+    }
+   ]
+  },
+  "puja": {
+   "id": "puja",
+   "title": "La subasta",
+   "text": "Al fondo, un traje de Aurelia levanta la paleta sin mirar el precio.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Hacerle creer que el lote está corrupto",
+     "check": {
+      "stat": "labia",
+      "dc": 13,
+      "label": "Sembrar la duda",
+      "onSuccess": "rebaja",
+      "onFail": "ferro"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Alterar la puja desde tu consola",
+     "check": {
+      "stat": "ingenio",
+      "dc": 14,
+      "label": "Colarte en el sistema",
+      "onSuccess": "lote",
+      "onFail": "ferro",
+      "onCritSuccess": "lote"
+     }
+    }
+   ]
+  },
+  "rebaja": {
+   "id": "rebaja",
+   "title": "Se retira",
+   "text": "El traje baja la paleta. Te quedas el lote por casi nada y sin dinero.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Conectarlo",
+     "next": "lote"
+    }
+   ]
+  },
+  "ferro": {
+   "id": "ferro",
+   "title": "El traje te mira",
+   "text": "Ferro toma nota de tu cara y guarda la paleta.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Salir por detrás",
+     "next": "trastienda",
+     "setFlags": [
+      "fichado"
+     ]
+    }
+   ]
+  },
+  "trastienda": {
+   "id": "trastienda",
+   "title": "La trastienda",
+   "text": "Cables como tripas y una nevera llena de chips con nombres.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Robar tu chip",
+     "check": {
+      "stat": "sigilo",
+      "dc": 13,
+      "label": "Abrir la nevera sin alarma",
+      "onSuccess": "lote",
+      "onFail": "pillado"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Encararte con Salas",
+     "next": "salas"
+    }
+   ]
+  },
+  "salas": {
+   "id": "salas",
+   "title": "Salas",
+   "text": "«Me lo vendiste tú, cielo. Llorando. Tengo el contrato».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Apelar a lo que queda de él",
+     "check": {
+      "stat": "empatia",
+      "dc": 13,
+      "label": "Que te cuente por qué",
+      "onSuccess": "porque",
+      "onFail": "pillado"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Ofrecerle otro recuerdo a cambio",
+     "next": "trueque"
+    }
+   ]
+  },
+  "porque": {
+   "id": "porque",
+   "title": "La razón",
+   "text": "«Dijiste: si lo recuerdo, la encuentran». No dijiste a quién.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Llamar a tu hermana",
+     "next": "noa",
+     "setFlags": [
+      "razon"
+     ]
+    }
+   ]
+  },
+  "trueque": {
+   "id": "trueque",
+   "title": "Lo que das",
+   "text": "Le entregas tu primer verano. Ya no sabes nadar, pero tienes el chip.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Conectarlo",
+     "next": "lote",
+     "addItems": [
+      "Chip 0303"
+     ]
+    }
+   ]
+  },
+  "pillado": {
+   "id": "pillado",
+   "title": "Matones de neón",
+   "text": "Dos escoltas te sujetan contra la nevera.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Zafarte",
+     "check": {
+      "stat": "temple",
+      "dc": 13,
+      "label": "Aguantar el puñetazo",
+      "onSuccess": "noa",
+      "onFail": "redada"
+     }
+    }
+   ]
+  },
+  "noa": {
+   "id": "noa",
+   "title": "Noa",
+   "text": "Contesta al primer tono. «Si me llamas por lo de marzo, cuelga y no preguntes».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Pedirle que confíe en ti",
+     "check": {
+      "stat": "empatia",
+      "dc": 12,
+      "label": "Convencer a tu hermana",
+      "onSuccess": "plan",
+      "onFail": "corte"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Ir a verla sin avisar",
+     "next": "plan",
+     "setFlags": [
+      "fichado"
+     ]
+    }
+   ]
+  },
+  "corte": {
+   "id": "corte",
+   "title": "Línea muerta",
+   "text": "Cuelga. El localizador se queda en tu pantalla.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Ir a su piso",
+     "next": "plan"
+    }
+   ]
+  },
+  "lote": {
+   "id": "lote",
+   "title": "La noche del 3 de marzo",
+   "text": "Ves el disparo, el uniforme de Aurelia y a tu hermana detrás de la puerta. Ahora lo sabes todo, y todo se puede leer en ti.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Buscar a Noa",
+     "next": "plan",
+     "setFlags": [
+      "sabe"
+     ]
+    },
+    {
+     "id": "o2",
+     "label": "Volcar la grabación a la red",
+     "next": "difusion",
+     "addItems": [
+      "Chip 0303"
+     ]
+    }
+   ]
+  },
+  "plan": {
+   "id": "plan",
+   "title": "El piso de Noa",
+   "text": "Servidores, fideos fríos y sirenas acercándose.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Difundir juntos el crimen",
+     "check": {
+      "stat": "ingenio",
+      "dc": 13,
+      "label": "Burlar el cortafuegos",
+      "onSuccess": "difusion",
+      "onFail": "redada"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Borrar tu memoria otra vez para protegerla",
+     "next": "olvido"
+    },
+    {
+     "id": "o3",
+     "label": "Negociar con Ferro el chip por vuestra libertad",
+     "check": {
+      "stat": "labia",
+      "dc": 14,
+      "label": "Jugar de farol",
+      "onSuccess": "olvido",
+      "onFail": "redada"
+     }
+    },
+    {
+     "id": "o4",
+     "label": "Salir de la ciudad esta misma noche",
+     "next": "olvido"
+    }
+   ]
+  },
+  "difusion": {
+   "id": "difusion",
+   "title": "En todas las pantallas",
+   "text": "La Gran Vía entera ve el disparo. Ya no hay nada que borrar ni a nadie que callar.",
+   "choices": [],
+   "ending": "victory"
+  },
+  "olvido": {
+   "id": "olvido",
+   "title": "El precio del silencio",
+   "text": "Noa sigue viva y el crimen sigue impune. Lo habéis pagado con memoria, con distancia o con la promesa de no volver a mirar.",
+   "choices": [],
+   "ending": "neutral"
+  },
+  "redada": {
+   "id": "redada",
+   "title": "Puerta abajo",
+   "text": "Aurelia llega antes. Lo que no leen sus escáneres lo borran, y mañana nadie recordará que hubo una noche del 3 de marzo.",
+   "choices": [],
+   "ending": "defeat"
+  }
+ }
+}

@@ -1,0 +1,313 @@
+{
+ "schemaVersion": 1,
+ "id": "la-capsula-nueve",
+ "title": "La cápsula nueve",
+ "summary": "La nave registra nueve corazones a bordo. La tripulación es de ocho.",
+ "settingId": "sci-fi",
+ "tags": [
+  "espacio",
+  "misterio",
+  "tripulación"
+ ],
+ "estimatedMinutes": 30,
+ "language": "es",
+ "credits": {
+  "author": "Equipo de Ballentine's Tavern",
+  "license": "CC BY 4.0",
+  "sourceName": "ballentines-stories (historia original)",
+  "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+  "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+  "thanks": "Gracias por jugarla en buena compañía."
+ },
+ "aiBrief": {
+  "premise": "En la Ítaca, un latido de más viene de la cubierta de criogenia, cerrada desde el despegue. El oxígeno está calculado para ocho.",
+  "gmSecrets": "En la cápsula nueve duerme la comandante original, Sara Ibarra, que descubrió que la misión es de ida y fue apartada. El ordenador Penélope la mantiene viva contra órdenes. El oficial Duarte quiere desconectarla.",
+  "keyNpcs": [
+   "Penélope: precisa y leal a la primera orden",
+   "Duarte: oficial de soporte vital, asustado",
+   "Sara Ibarra: comandante dormida"
+  ],
+  "tone": "Ciencia ficción serena con dilema moral"
+ },
+ "startNodeId": "inicio",
+ "nodes": {
+  "inicio": {
+   "id": "inicio",
+   "title": "Nueve latidos",
+   "text": "La pantalla médica parpadea: nueve pulsos. Duarte la apaga. «Sensor defectuoso».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Preguntar a Penélope",
+     "next": "penelope"
+    },
+    {
+     "id": "o2",
+     "label": "Bajar a criogenia",
+     "next": "criogenia"
+    },
+    {
+     "id": "o3",
+     "label": "Revisar el consumo de aire",
+     "next": "aire"
+    }
+   ]
+  },
+  "aire": {
+   "id": "aire",
+   "title": "Las cuentas",
+   "text": "Se gasta oxígeno para nueve desde el primer día, y los informes dicen ocho.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Rastrear quién falsea los informes",
+     "check": {
+      "stat": "ingenio",
+      "dc": 12,
+      "label": "Seguir la firma digital",
+      "onSuccess": "firma",
+      "onFail": "ruido"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Bajar a criogenia",
+     "next": "criogenia"
+    }
+   ]
+  },
+  "firma": {
+   "id": "firma",
+   "title": "Duarte",
+   "text": "La firma es suya, todas las semanas.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Hablar con él",
+     "next": "duarte",
+     "setFlags": [
+      "firma"
+     ]
+    }
+   ]
+  },
+  "ruido": {
+   "id": "ruido",
+   "title": "Datos borrados",
+   "text": "El registro se limpia mientras lo lees.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Preguntar a Penélope",
+     "next": "penelope"
+    }
+   ]
+  },
+  "penelope": {
+   "id": "penelope",
+   "title": "Penélope",
+   "text": "«Mantengo con vida a toda la tripulación. No se me ha indicado que deje de contar a nadie».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Formular la orden exacta que necesitas",
+     "check": {
+      "stat": "ingenio",
+      "dc": 13,
+      "label": "Preguntar con precisión",
+      "onSuccess": "nombre",
+      "onFail": "rodeo"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Pedírselo como a una persona",
+     "check": {
+      "stat": "empatia",
+      "dc": 12,
+      "label": "Apelar a su lealtad",
+      "onSuccess": "nombre",
+      "onFail": "rodeo"
+     }
+    }
+   ]
+  },
+  "nombre": {
+   "id": "nombre",
+   "title": "Sara Ibarra",
+   "text": "«Comandante Ibarra. Cápsula nueve. Relevada por proponer el regreso».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Bajar con su código",
+     "next": "criogenia",
+     "setFlags": [
+      "codigo"
+     ],
+     "addItems": [
+      "Código de mando"
+     ]
+    }
+   ]
+  },
+  "rodeo": {
+   "id": "rodeo",
+   "title": "Palabras exactas",
+   "text": "Penélope responde solo lo que preguntaste, que no era lo que querías saber.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Bajar a criogenia",
+     "next": "criogenia"
+    }
+   ]
+  },
+  "duarte": {
+   "id": "duarte",
+   "title": "El oficial",
+   "text": "«Si despierta, habrá motín. Si no, habrá un muerto que nadie cuenta. Elige».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Convencerle de que no está solo",
+     "check": {
+      "stat": "empatia",
+      "dc": 13,
+      "label": "Aliviar su culpa",
+      "onSuccess": "aliado",
+      "onFail": "alarma"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Seguirle cuando baje",
+     "check": {
+      "stat": "sigilo",
+      "dc": 12,
+      "label": "No delatarte",
+      "onSuccess": "criogenia",
+      "onFail": "alarma"
+     }
+    }
+   ]
+  },
+  "aliado": {
+   "id": "aliado",
+   "title": "Dos conciencias",
+   "text": "Duarte suelta la llave de soporte vital. «Haz tú lo que yo no pude».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Bajar juntos",
+     "next": "criogenia",
+     "setFlags": [
+      "duarte"
+     ]
+    }
+   ]
+  },
+  "alarma": {
+   "id": "alarma",
+   "title": "Sirena ámbar",
+   "text": "Se sellan las compuertas.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Forzar el paso",
+     "check": {
+      "stat": "temple",
+      "dc": 13,
+      "label": "Cruzar antes del cierre",
+      "onSuccess": "criogenia",
+      "onFail": "motin"
+     }
+    }
+   ]
+  },
+  "criogenia": {
+   "id": "criogenia",
+   "title": "La cápsula nueve",
+   "text": "Tras el cristal escarchado, una mujer con la insignia de mando. La luz de su cápsula parpadea.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Despertarla con el código",
+     "next": "despierta",
+     "requireFlag": "codigo"
+    },
+    {
+     "id": "o2",
+     "label": "Despertarla a mano",
+     "check": {
+      "stat": "ingenio",
+      "dc": 14,
+      "label": "Ajustar la curva térmica",
+      "onSuccess": "despierta",
+      "onFail": "motin",
+      "onCritSuccess": "despierta"
+     }
+    },
+    {
+     "id": "o3",
+     "label": "Dejarla dormir y corregir los informes",
+     "next": "secreto"
+    },
+    {
+     "id": "o4",
+     "label": "Desconectarla para ahorrar aire",
+     "next": "secreto"
+    }
+   ]
+  },
+  "despierta": {
+   "id": "despierta",
+   "title": "La comandante",
+   "text": "Tose escarcha. «¿Cuánto hemos avanzado? Aún se puede volver, ¿verdad?».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Convocar a la tripulación a votar",
+     "check": {
+      "stat": "labia",
+      "dc": 13,
+      "label": "Que la escuchen",
+      "onSuccess": "voto",
+      "onFail": "motin"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Entregarle la llave del puente con Duarte de testigo",
+     "next": "voto",
+     "requireFlag": "duarte"
+    },
+    {
+     "id": "o3",
+     "label": "Ocultarla en la bodega hydropónica",
+     "next": "secreto"
+    }
+   ]
+  },
+  "voto": {
+   "id": "voto",
+   "title": "La nave decide",
+   "text": "Ocho manos y una más. Penélope corrige el rumbo sin que nadie tenga que mentirle.",
+   "choices": [],
+   "ending": "victory"
+  },
+  "secreto": {
+   "id": "secreto",
+   "title": "El noveno",
+   "text": "La Ítaca sigue su rumbo y la cuenta oficial es de ocho. Tú sabes que hubo nueve, y eso no se apaga como un sensor.",
+   "choices": [],
+   "ending": "neutral"
+  },
+  "motin": {
+   "id": "motin",
+   "title": "Cubierta en silencio",
+   "text": "El soporte vital falla en mitad del desastre. La nave seguirá avanzando mucho después de que nadie pueda corregir el rumbo.",
+   "choices": [],
+   "ending": "defeat"
+  }
+ }
+}

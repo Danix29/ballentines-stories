@@ -1,0 +1,342 @@
+{
+ "schemaVersion": 1,
+ "id": "el-inquilino-del-numero-trece",
+ "title": "El inquilino del número trece",
+ "summary": "Un caballero paga por adelantado, no sale de día y todos los jueves llega una carta suya fechada la semana siguiente.",
+ "settingId": "misterio-victoriano",
+ "tags": [
+  "investigación",
+  "londres",
+  "engaño"
+ ],
+ "estimatedMinutes": 30,
+ "language": "es",
+ "credits": {
+  "author": "Equipo de Ballentine's Tavern",
+  "license": "CC BY 4.0",
+  "sourceName": "ballentines-stories (historia original)",
+  "sourceUrl": "https://github.com/Danix29/ballentines-stories",
+  "attributionNote": "Puedes compartirla y adaptarla citando la fuente y la licencia CC BY 4.0.",
+  "thanks": "Gracias por jugarla en buena compañía."
+ },
+ "aiBrief": {
+  "premise": "La casera de Fleet Lane te encarga averiguar quién es su huésped. Las cartas que recibe describen crímenes que aún no han ocurrido.",
+  "gmSecrets": "No hay nada sobrenatural: el huésped es un ex telegrafista, Gray, que intercepta los planes del Club Meridiano y avisa a las víctimas fechando las cartas después. Se esconde de sir Aubrey, presidente del club.",
+  "keyNpcs": [
+   "Señora Pike: casera curiosa",
+   "Gray: huésped nervioso y meticuloso",
+   "Sir Aubrey: cortés y peligroso"
+  ],
+  "tone": "Misterio de niebla, deductivo"
+ },
+ "startNodeId": "inicio",
+ "nodes": {
+  "inicio": {
+   "id": "inicio",
+   "title": "Fleet Lane",
+   "text": "La señora Pike te enseña un sobre. El matasellos es del jueves que viene. «Y lo ha traído el cartero esta mañana».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Examinar el sobre",
+     "next": "sobre"
+    },
+    {
+     "id": "o2",
+     "label": "Vigilar la puerta del huésped",
+     "next": "vigilia"
+    },
+    {
+     "id": "o3",
+     "label": "Preguntar al cartero",
+     "next": "cartero"
+    }
+   ]
+  },
+  "sobre": {
+   "id": "sobre",
+   "title": "El matasellos",
+   "text": "La tinta del sello está aún pegajosa.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Analizar el matasellos",
+     "check": {
+      "stat": "ingenio",
+      "dc": 12,
+      "label": "Descubrir el truco",
+      "onSuccess": "sello_falso",
+      "onFail": "duda"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Abrirlo al vapor",
+     "next": "carta"
+    }
+   ]
+  },
+  "sello_falso": {
+   "id": "sello_falso",
+   "title": "Un tampón casero",
+   "text": "El sello está tallado en corcho. Alguien quiere que la fecha parezca imposible.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Leer la carta",
+     "next": "carta",
+     "setFlags": [
+      "truco"
+     ]
+    }
+   ]
+  },
+  "duda": {
+   "id": "duda",
+   "title": "Niebla en la cabeza",
+   "text": "Nada encaja. Quizá la fecha sea de verdad.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Leer la carta",
+     "next": "carta"
+    }
+   ]
+  },
+  "carta": {
+   "id": "carta",
+   "title": "El aviso",
+   "text": "«El juez Holm no debe tomar el coche de las ocho». Faltan dos horas.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Correr a avisar al juez",
+     "next": "juez"
+    },
+    {
+     "id": "o2",
+     "label": "Subir a ver al huésped",
+     "next": "habitacion"
+    }
+   ]
+  },
+  "cartero": {
+   "id": "cartero",
+   "title": "El cartero",
+   "text": "«Las cartas no pasan por la oficina. Me dan un chelín y las meto en la saca».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Sacarle una descripción",
+     "check": {
+      "stat": "labia",
+      "dc": 12,
+      "label": "Aflojarle la lengua",
+      "onSuccess": "descripcion",
+      "onFail": "cerrado"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Volver a la casa",
+     "next": "vigilia"
+    }
+   ]
+  },
+  "descripcion": {
+   "id": "descripcion",
+   "title": "El hombre del chelín",
+   "text": "Delgado, dedos manchados de tinta, golpea la mesa en morse sin darse cuenta.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Subir al número trece",
+     "next": "habitacion",
+     "setFlags": [
+      "morse"
+     ]
+    }
+   ]
+  },
+  "cerrado": {
+   "id": "cerrado",
+   "title": "Ni media palabra",
+   "text": "Se ajusta la gorra y sigue su ronda.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Vigilar la puerta",
+     "next": "vigilia"
+    }
+   ]
+  },
+  "vigilia": {
+   "id": "vigilia",
+   "title": "De madrugada",
+   "text": "A las tres, el huésped baja con un abrigo puesto del revés.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Seguirle",
+     "check": {
+      "stat": "sigilo",
+      "dc": 13,
+      "label": "No delatar tus pasos",
+      "onSuccess": "hilos",
+      "onFail": "descubierto"
+     }
+    },
+    {
+     "id": "o2",
+     "label": "Entrar en su cuarto mientras tanto",
+     "next": "habitacion"
+    }
+   ]
+  },
+  "hilos": {
+   "id": "hilos",
+   "title": "El cable",
+   "text": "Se encarama a un poste junto al Club Meridiano y conecta una clavija.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Volver al cuarto antes que él",
+     "next": "habitacion",
+     "setFlags": [
+      "morse"
+     ]
+    }
+   ]
+  },
+  "descubierto": {
+   "id": "descubierto",
+   "title": "Una navaja temblorosa",
+   "text": "«¿Le envía Aubrey?», pregunta, y tiembla más que tú.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Calmarle",
+     "check": {
+      "stat": "empatia",
+      "dc": 13,
+      "label": "Demostrar que no eres del club",
+      "onSuccess": "confesion",
+      "onFail": "fuga"
+     }
+    }
+   ]
+  },
+  "habitacion": {
+   "id": "habitacion",
+   "title": "El número trece",
+   "text": "Un manipulador de telégrafo, mapas y una lista de nombres tachados y sin tachar.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Responderle en morse cuando llame",
+     "next": "confesion",
+     "requireFlag": "morse"
+    },
+    {
+     "id": "o2",
+     "label": "Esperarle sentado y hablar claro",
+     "check": {
+      "stat": "empatia",
+      "dc": 12,
+      "label": "Ganarte su confianza",
+      "onSuccess": "confesion",
+      "onFail": "fuga"
+     }
+    },
+    {
+     "id": "o3",
+     "label": "Entregar la lista a sir Aubrey",
+     "next": "traicion"
+    }
+   ]
+  },
+  "juez": {
+   "id": "juez",
+   "title": "El juez Holm",
+   "text": "El juez se ríe de ti desde el estribo.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Sujetar las riendas",
+     "check": {
+      "stat": "temple",
+      "dc": 13,
+      "label": "Plantarte ante el coche",
+      "onSuccess": "salvado",
+      "onFail": "traicion"
+     }
+    }
+   ]
+  },
+  "salvado": {
+   "id": "salvado",
+   "title": "El coche sin eje",
+   "text": "A la primera curva vacía, la rueda salta. El juez te mira como a un aparecido.",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Volver con él a Fleet Lane",
+     "next": "confesion",
+     "setFlags": [
+      "juez"
+     ]
+    }
+   ]
+  },
+  "confesion": {
+   "id": "confesion",
+   "title": "Gray",
+   "text": "«Si firmo como profeta, me creen o me ignoran. Si firmo con mi nombre, me matan».",
+   "choices": [
+    {
+     "id": "o1",
+     "label": "Llevar las pruebas a Scotland Yard con el juez",
+     "next": "justicia",
+     "requireFlag": "juez"
+    },
+    {
+     "id": "o2",
+     "label": "Exponer al club en los periódicos",
+     "check": {
+      "stat": "labia",
+      "dc": 14,
+      "label": "Que un editor se atreva",
+      "onSuccess": "justicia",
+      "onFail": "traicion"
+     }
+    },
+    {
+     "id": "o3",
+     "label": "Ayudarle a desaparecer",
+     "next": "fuga"
+    }
+   ]
+  },
+  "justicia": {
+   "id": "justicia",
+   "title": "El club cae",
+   "text": "Sir Aubrey se entera por el vendedor de periódicos. Gray firma, por fin, con su nombre.",
+   "choices": [],
+   "ending": "victory"
+  },
+  "fuga": {
+   "id": "fuga",
+   "title": "El tren de Dover",
+   "text": "Gray desaparece. Los jueves ya no llegan cartas y los accidentes vuelven a parecer accidentes.",
+   "choices": [],
+   "ending": "neutral"
+  },
+  "traicion": {
+   "id": "traicion",
+   "title": "Gana el club",
+   "text": "Sir Aubrey se ocupa de los cabos sueltos con su cortesía habitual. El jueves siguiente llega una carta fechada antes: habla de ti.",
+   "choices": [],
+   "ending": "defeat"
+  }
+ }
+}
