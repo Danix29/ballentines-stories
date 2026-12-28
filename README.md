@@ -1,5 +1,14 @@
 # ballentines-stories
 
+<p>
+
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg?style=for-the-badge)](LICENSE)
+[![Ballentine's Tavern](https://img.shields.io/badge/Demo_app-Ballentine's_Tavern-d98c42?style=for-the-badge)](https://danix29.github.io/ballentines-tavern/)
+![JSON](https://img.shields.io/badge/Format-JSON-161616?style=flat-square&logo=json&logoColor=white)
+![Historias](https://img.shields.io/badge/Historias-12-d98c42?style=flat-square)
+
+</p>
+
 Catálogo de historias sin conexión para [Ballentine's Tavern](https://github.com/Danix29/ballentines-tavern): libro-juegos en castellano que también se pueden jugar con el Director IA.
 
 ## Usarlo en la app
@@ -44,6 +53,28 @@ node ../ballentines-stories/scripts/add-packs.mjs
 ```
 
 4. Si quieres incluirla en un pack temático, añade su `id` en `packs.json` antes del último comando.
+
+
+### Ejemplo mínimo de cabecera JSON
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "mi-historia",
+  "title": "Título de la historia",
+  "summary": "Sinopsis breve.",
+  "settingId": "taberna-medieval",
+  "tags": ["intriga", "taberna"],
+  "estimatedMinutes": 25,
+  "language": "es",
+  "credits": {
+    "author": "Tu nombre",
+    "license": "CC BY 4.0",
+    "sourceName": "ballentines-stories (historia original)",
+    "sourceUrl": "https://github.com/Danix29/ballentines-stories"
+  }
+}
+```
 
 ## Licencia
 
