@@ -73,6 +73,12 @@ node ../ballentines-stories/scripts/add-packs.mjs
 ```
 
 4. Si quieres incluirla en un pack temático, añade su `id` en `packs.json` antes del último comando.
+5. El catálogo va firmado con **ML-DSA-44** e incluye el SHA-256 de cada historia. Tras cualquier cambio, quien mantiene el repositorio lo firma como último paso; sin eso, la app rechaza el catálogo:
+
+```bash
+node scripts/sign-catalog.mjs ../ballentines-stories <clave-privada.seed>
+node scripts/sign-catalog.mjs ../ballentines-stories --check
+```
 
 <details>
 <summary>🧾 <b>Ejemplo mínimo de cabecera JSON</b></summary>
